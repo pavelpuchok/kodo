@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package kodo.v1;
+
+import "google/protobuf/timestamp.proto";
+
+message Host {
+  string name = 1;
+  bool online = 2;
+  string agent_version = 3;
+  google.protobuf.Timestamp last_seen = 4;
+}
+
+message Project {
+  string host_name = 1;
+  string id = 2;
+  string name = 3;
+  string path = 4;
+  string base_branch = 5;
+  string worktree_root = 6;
+  string launcher = 7;
+  string adapter = 8;
+}
+
+enum TaskStatus {
+  TASK_STATUS_UNSPECIFIED = 0;
+  TASK_STATUS_IN_PROGRESS = 1;
+  TASK_STATUS_DONE = 2;
+}
+
+message Task {
+  string id = 1;
+  string host_name = 2;
+  string project_id = 3;
+  string title = 4;
+  string prompt = 5;
+  string branch = 6;
+  string worktree_path = 7;
+  TaskStatus status = 8;
+  google.protobuf.Timestamp created_at = 9;
+}
+
+enum SessionState {
+  SESSION_STATE_UNSPECIFIED = 0;
+  SESSION_STATE_RUNNING = 1;
+  SESSION_STATE_EXITED = 2;
+}
+
+enum SessionActivity {
+  SESSION_ACTIVITY_UNSPECIFIED = 0;
+  SESSION_ACTIVITY_WORKING = 1;
+  SESSION_ACTIVITY_WAITING_INPUT = 2;
+  SESSION_ACTIVITY_IDLE = 3;
+  SESSION_ACTIVITY_FAILED = 4;
+}
+
+message Session {
+  string id = 1;
+  string task_id = 2;
+  SessionState state = 3;
+  SessionActivity activity = 4;
+  optional int32 exit_code = 5;
+  google.protobuf.Timestamp started_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message TerminalSize {
+  uint32 cols = 1;
+  uint32 rows = 2;
+}
+
+message TerminalClosed {
+  string reason = 1;
+}

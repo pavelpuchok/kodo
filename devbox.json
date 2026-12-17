@@ -24,6 +24,7 @@
         "go test ./..."
       ],
       "lint": [
+        "buf lint",
         "go vet ./...",
         "govulncheck ./..."
       ],
