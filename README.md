@@ -201,8 +201,6 @@ agent/             kodo-agent packages
 client/            Compose Multiplatform project (Android + desktop)
 ```
 
-Go packages live at the module root; the repository does not use `internal/`.
-
 ## Development
 
 The toolchain is pinned with [devbox](https://www.jetify.com/devbox). Run every
