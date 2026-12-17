@@ -32,8 +32,8 @@ flowchart LR
 
 | Stream | Opened by | Lifetime | Carries |
 | --- | --- | --- | --- |
-| `AgentService.Connect` | agent | while the host is online | agent → kodod: `Hello`, `SessionUpdate`, `FullState`, `CommandResult`; kodod → agent: commands |
-| `AgentService.Terminal` | agent, on `OpenTerminal` | one client attach | PTY bytes, resize, close |
+| `AgentService.Connect` | agent | while the host is online | agent → kodod: `AgentReport` (`Hello`, `FullState`, `SessionUpdate`, `CommandResult`); kodod → agent: `AgentCommand` |
+| `AgentService.Terminal` | agent, on `OpenTerminal` | one client attach | agent → kodod: `TerminalOutput` (opened, PTY bytes, closed); kodod → agent: `TerminalInput` (input, resize) |
 | `ClientService.Watch` | client | while the client runs | snapshot, then state changes |
 | `ClientService.Attach` | client | one terminal view | PTY bytes, input, resize, close |
 
@@ -55,7 +55,7 @@ sequenceDiagram
     D->>A: commands still waiting for a result (same request_id)
     loop while connected
         A->>D: SessionUpdate{session}
-        D->>A: DaemonMessage{request_id, command}
+        D->>A: AgentCommand{request_id, command}
         A->>D: CommandResult{request_id, outcome}
     end
 ```
@@ -80,7 +80,7 @@ sequenceDiagram
 
 ### Commands
 
-`kodod` sends a command as `DaemonMessage{request_id, command}`; the agent answers
+`kodod` sends a command as `AgentCommand{request_id, command}`; the agent answers
 with exactly one `CommandResult` carrying the same `request_id`.
 
 | Command | Idempotency key | Effect | Success payload |

@@ -21,33 +21,33 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type AgentMessage struct {
+type AgentReport struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Types that are valid to be assigned to Message:
+	// Types that are valid to be assigned to Report:
 	//
-	//	*AgentMessage_Hello
-	//	*AgentMessage_FullState
-	//	*AgentMessage_SessionUpdate
-	//	*AgentMessage_CommandResult
-	Message       isAgentMessage_Message `protobuf_oneof:"message"`
+	//	*AgentReport_Hello
+	//	*AgentReport_FullState
+	//	*AgentReport_SessionUpdate
+	//	*AgentReport_CommandResult
+	Report        isAgentReport_Report `protobuf_oneof:"report"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AgentMessage) Reset() {
-	*x = AgentMessage{}
+func (x *AgentReport) Reset() {
+	*x = AgentReport{}
 	mi := &file_kodo_v1_agent_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AgentMessage) String() string {
+func (x *AgentReport) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AgentMessage) ProtoMessage() {}
+func (*AgentReport) ProtoMessage() {}
 
-func (x *AgentMessage) ProtoReflect() protoreflect.Message {
+func (x *AgentReport) ProtoReflect() protoreflect.Message {
 	mi := &file_kodo_v1_agent_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -59,81 +59,81 @@ func (x *AgentMessage) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AgentMessage.ProtoReflect.Descriptor instead.
-func (*AgentMessage) Descriptor() ([]byte, []int) {
+// Deprecated: Use AgentReport.ProtoReflect.Descriptor instead.
+func (*AgentReport) Descriptor() ([]byte, []int) {
 	return file_kodo_v1_agent_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *AgentMessage) GetMessage() isAgentMessage_Message {
+func (x *AgentReport) GetReport() isAgentReport_Report {
 	if x != nil {
-		return x.Message
+		return x.Report
 	}
 	return nil
 }
 
-func (x *AgentMessage) GetHello() *Hello {
+func (x *AgentReport) GetHello() *Hello {
 	if x != nil {
-		if x, ok := x.Message.(*AgentMessage_Hello); ok {
+		if x, ok := x.Report.(*AgentReport_Hello); ok {
 			return x.Hello
 		}
 	}
 	return nil
 }
 
-func (x *AgentMessage) GetFullState() *FullState {
+func (x *AgentReport) GetFullState() *FullState {
 	if x != nil {
-		if x, ok := x.Message.(*AgentMessage_FullState); ok {
+		if x, ok := x.Report.(*AgentReport_FullState); ok {
 			return x.FullState
 		}
 	}
 	return nil
 }
 
-func (x *AgentMessage) GetSessionUpdate() *SessionUpdate {
+func (x *AgentReport) GetSessionUpdate() *SessionUpdate {
 	if x != nil {
-		if x, ok := x.Message.(*AgentMessage_SessionUpdate); ok {
+		if x, ok := x.Report.(*AgentReport_SessionUpdate); ok {
 			return x.SessionUpdate
 		}
 	}
 	return nil
 }
 
-func (x *AgentMessage) GetCommandResult() *CommandResult {
+func (x *AgentReport) GetCommandResult() *CommandResult {
 	if x != nil {
-		if x, ok := x.Message.(*AgentMessage_CommandResult); ok {
+		if x, ok := x.Report.(*AgentReport_CommandResult); ok {
 			return x.CommandResult
 		}
 	}
 	return nil
 }
 
-type isAgentMessage_Message interface {
-	isAgentMessage_Message()
+type isAgentReport_Report interface {
+	isAgentReport_Report()
 }
 
-type AgentMessage_Hello struct {
+type AgentReport_Hello struct {
 	Hello *Hello `protobuf:"bytes,1,opt,name=hello,proto3,oneof"`
 }
 
-type AgentMessage_FullState struct {
+type AgentReport_FullState struct {
 	FullState *FullState `protobuf:"bytes,2,opt,name=full_state,json=fullState,proto3,oneof"`
 }
 
-type AgentMessage_SessionUpdate struct {
+type AgentReport_SessionUpdate struct {
 	SessionUpdate *SessionUpdate `protobuf:"bytes,3,opt,name=session_update,json=sessionUpdate,proto3,oneof"`
 }
 
-type AgentMessage_CommandResult struct {
+type AgentReport_CommandResult struct {
 	CommandResult *CommandResult `protobuf:"bytes,4,opt,name=command_result,json=commandResult,proto3,oneof"`
 }
 
-func (*AgentMessage_Hello) isAgentMessage_Message() {}
+func (*AgentReport_Hello) isAgentReport_Report() {}
 
-func (*AgentMessage_FullState) isAgentMessage_Message() {}
+func (*AgentReport_FullState) isAgentReport_Report() {}
 
-func (*AgentMessage_SessionUpdate) isAgentMessage_Message() {}
+func (*AgentReport_SessionUpdate) isAgentReport_Report() {}
 
-func (*AgentMessage_CommandResult) isAgentMessage_Message() {}
+func (*AgentReport_CommandResult) isAgentReport_Report() {}
 
 type Hello struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
@@ -551,36 +551,36 @@ func (x *CommandFailed) GetMessage() string {
 	return ""
 }
 
-type DaemonMessage struct {
+type AgentCommand struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	RequestId string                 `protobuf:"bytes,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
 	// Types that are valid to be assigned to Command:
 	//
-	//	*DaemonMessage_CreateWorktree
-	//	*DaemonMessage_RemoveWorktree
-	//	*DaemonMessage_StartSession
-	//	*DaemonMessage_ResumeSession
-	//	*DaemonMessage_StopSession
-	//	*DaemonMessage_OpenTerminal
-	Command       isDaemonMessage_Command `protobuf_oneof:"command"`
+	//	*AgentCommand_CreateWorktree
+	//	*AgentCommand_RemoveWorktree
+	//	*AgentCommand_StartSession
+	//	*AgentCommand_ResumeSession
+	//	*AgentCommand_StopSession
+	//	*AgentCommand_OpenTerminal
+	Command       isAgentCommand_Command `protobuf_oneof:"command"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DaemonMessage) Reset() {
-	*x = DaemonMessage{}
+func (x *AgentCommand) Reset() {
+	*x = AgentCommand{}
 	mi := &file_kodo_v1_agent_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *DaemonMessage) String() string {
+func (x *AgentCommand) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*DaemonMessage) ProtoMessage() {}
+func (*AgentCommand) ProtoMessage() {}
 
-func (x *DaemonMessage) ProtoReflect() protoreflect.Message {
+func (x *AgentCommand) ProtoReflect() protoreflect.Message {
 	mi := &file_kodo_v1_agent_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -592,118 +592,118 @@ func (x *DaemonMessage) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use DaemonMessage.ProtoReflect.Descriptor instead.
-func (*DaemonMessage) Descriptor() ([]byte, []int) {
+// Deprecated: Use AgentCommand.ProtoReflect.Descriptor instead.
+func (*AgentCommand) Descriptor() ([]byte, []int) {
 	return file_kodo_v1_agent_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *DaemonMessage) GetRequestId() string {
+func (x *AgentCommand) GetRequestId() string {
 	if x != nil {
 		return x.RequestId
 	}
 	return ""
 }
 
-func (x *DaemonMessage) GetCommand() isDaemonMessage_Command {
+func (x *AgentCommand) GetCommand() isAgentCommand_Command {
 	if x != nil {
 		return x.Command
 	}
 	return nil
 }
 
-func (x *DaemonMessage) GetCreateWorktree() *CreateWorktree {
+func (x *AgentCommand) GetCreateWorktree() *CreateWorktree {
 	if x != nil {
-		if x, ok := x.Command.(*DaemonMessage_CreateWorktree); ok {
+		if x, ok := x.Command.(*AgentCommand_CreateWorktree); ok {
 			return x.CreateWorktree
 		}
 	}
 	return nil
 }
 
-func (x *DaemonMessage) GetRemoveWorktree() *RemoveWorktree {
+func (x *AgentCommand) GetRemoveWorktree() *RemoveWorktree {
 	if x != nil {
-		if x, ok := x.Command.(*DaemonMessage_RemoveWorktree); ok {
+		if x, ok := x.Command.(*AgentCommand_RemoveWorktree); ok {
 			return x.RemoveWorktree
 		}
 	}
 	return nil
 }
 
-func (x *DaemonMessage) GetStartSession() *StartAgentSession {
+func (x *AgentCommand) GetStartSession() *StartAgentSession {
 	if x != nil {
-		if x, ok := x.Command.(*DaemonMessage_StartSession); ok {
+		if x, ok := x.Command.(*AgentCommand_StartSession); ok {
 			return x.StartSession
 		}
 	}
 	return nil
 }
 
-func (x *DaemonMessage) GetResumeSession() *ResumeAgentSession {
+func (x *AgentCommand) GetResumeSession() *ResumeAgentSession {
 	if x != nil {
-		if x, ok := x.Command.(*DaemonMessage_ResumeSession); ok {
+		if x, ok := x.Command.(*AgentCommand_ResumeSession); ok {
 			return x.ResumeSession
 		}
 	}
 	return nil
 }
 
-func (x *DaemonMessage) GetStopSession() *StopAgentSession {
+func (x *AgentCommand) GetStopSession() *StopAgentSession {
 	if x != nil {
-		if x, ok := x.Command.(*DaemonMessage_StopSession); ok {
+		if x, ok := x.Command.(*AgentCommand_StopSession); ok {
 			return x.StopSession
 		}
 	}
 	return nil
 }
 
-func (x *DaemonMessage) GetOpenTerminal() *OpenTerminal {
+func (x *AgentCommand) GetOpenTerminal() *OpenTerminal {
 	if x != nil {
-		if x, ok := x.Command.(*DaemonMessage_OpenTerminal); ok {
+		if x, ok := x.Command.(*AgentCommand_OpenTerminal); ok {
 			return x.OpenTerminal
 		}
 	}
 	return nil
 }
 
-type isDaemonMessage_Command interface {
-	isDaemonMessage_Command()
+type isAgentCommand_Command interface {
+	isAgentCommand_Command()
 }
 
-type DaemonMessage_CreateWorktree struct {
+type AgentCommand_CreateWorktree struct {
 	CreateWorktree *CreateWorktree `protobuf:"bytes,2,opt,name=create_worktree,json=createWorktree,proto3,oneof"`
 }
 
-type DaemonMessage_RemoveWorktree struct {
+type AgentCommand_RemoveWorktree struct {
 	RemoveWorktree *RemoveWorktree `protobuf:"bytes,3,opt,name=remove_worktree,json=removeWorktree,proto3,oneof"`
 }
 
-type DaemonMessage_StartSession struct {
+type AgentCommand_StartSession struct {
 	StartSession *StartAgentSession `protobuf:"bytes,4,opt,name=start_session,json=startSession,proto3,oneof"`
 }
 
-type DaemonMessage_ResumeSession struct {
+type AgentCommand_ResumeSession struct {
 	ResumeSession *ResumeAgentSession `protobuf:"bytes,5,opt,name=resume_session,json=resumeSession,proto3,oneof"`
 }
 
-type DaemonMessage_StopSession struct {
+type AgentCommand_StopSession struct {
 	StopSession *StopAgentSession `protobuf:"bytes,6,opt,name=stop_session,json=stopSession,proto3,oneof"`
 }
 
-type DaemonMessage_OpenTerminal struct {
+type AgentCommand_OpenTerminal struct {
 	OpenTerminal *OpenTerminal `protobuf:"bytes,7,opt,name=open_terminal,json=openTerminal,proto3,oneof"`
 }
 
-func (*DaemonMessage_CreateWorktree) isDaemonMessage_Command() {}
+func (*AgentCommand_CreateWorktree) isAgentCommand_Command() {}
 
-func (*DaemonMessage_RemoveWorktree) isDaemonMessage_Command() {}
+func (*AgentCommand_RemoveWorktree) isAgentCommand_Command() {}
 
-func (*DaemonMessage_StartSession) isDaemonMessage_Command() {}
+func (*AgentCommand_StartSession) isAgentCommand_Command() {}
 
-func (*DaemonMessage_ResumeSession) isDaemonMessage_Command() {}
+func (*AgentCommand_ResumeSession) isAgentCommand_Command() {}
 
-func (*DaemonMessage_StopSession) isDaemonMessage_Command() {}
+func (*AgentCommand_StopSession) isAgentCommand_Command() {}
 
-func (*DaemonMessage_OpenTerminal) isDaemonMessage_Command() {}
+func (*AgentCommand_OpenTerminal) isAgentCommand_Command() {}
 
 type CreateWorktree struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1049,32 +1049,32 @@ func (x *OpenTerminal) GetSize() *TerminalSize {
 	return nil
 }
 
-type AgentTerminalFrame struct {
+type TerminalOutput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Frame:
 	//
-	//	*AgentTerminalFrame_Opened
-	//	*AgentTerminalFrame_Output
-	//	*AgentTerminalFrame_Closed
-	Frame         isAgentTerminalFrame_Frame `protobuf_oneof:"frame"`
+	//	*TerminalOutput_Opened
+	//	*TerminalOutput_Output
+	//	*TerminalOutput_Closed
+	Frame         isTerminalOutput_Frame `protobuf_oneof:"frame"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AgentTerminalFrame) Reset() {
-	*x = AgentTerminalFrame{}
+func (x *TerminalOutput) Reset() {
+	*x = TerminalOutput{}
 	mi := &file_kodo_v1_agent_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AgentTerminalFrame) String() string {
+func (x *TerminalOutput) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AgentTerminalFrame) ProtoMessage() {}
+func (*TerminalOutput) ProtoMessage() {}
 
-func (x *AgentTerminalFrame) ProtoReflect() protoreflect.Message {
+func (x *TerminalOutput) ProtoReflect() protoreflect.Message {
 	mi := &file_kodo_v1_agent_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1086,66 +1086,66 @@ func (x *AgentTerminalFrame) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AgentTerminalFrame.ProtoReflect.Descriptor instead.
-func (*AgentTerminalFrame) Descriptor() ([]byte, []int) {
+// Deprecated: Use TerminalOutput.ProtoReflect.Descriptor instead.
+func (*TerminalOutput) Descriptor() ([]byte, []int) {
 	return file_kodo_v1_agent_proto_rawDescGZIP(), []int{15}
 }
 
-func (x *AgentTerminalFrame) GetFrame() isAgentTerminalFrame_Frame {
+func (x *TerminalOutput) GetFrame() isTerminalOutput_Frame {
 	if x != nil {
 		return x.Frame
 	}
 	return nil
 }
 
-func (x *AgentTerminalFrame) GetOpened() *TerminalOpened {
+func (x *TerminalOutput) GetOpened() *TerminalOpened {
 	if x != nil {
-		if x, ok := x.Frame.(*AgentTerminalFrame_Opened); ok {
+		if x, ok := x.Frame.(*TerminalOutput_Opened); ok {
 			return x.Opened
 		}
 	}
 	return nil
 }
 
-func (x *AgentTerminalFrame) GetOutput() []byte {
+func (x *TerminalOutput) GetOutput() []byte {
 	if x != nil {
-		if x, ok := x.Frame.(*AgentTerminalFrame_Output); ok {
+		if x, ok := x.Frame.(*TerminalOutput_Output); ok {
 			return x.Output
 		}
 	}
 	return nil
 }
 
-func (x *AgentTerminalFrame) GetClosed() *TerminalClosed {
+func (x *TerminalOutput) GetClosed() *TerminalClosed {
 	if x != nil {
-		if x, ok := x.Frame.(*AgentTerminalFrame_Closed); ok {
+		if x, ok := x.Frame.(*TerminalOutput_Closed); ok {
 			return x.Closed
 		}
 	}
 	return nil
 }
 
-type isAgentTerminalFrame_Frame interface {
-	isAgentTerminalFrame_Frame()
+type isTerminalOutput_Frame interface {
+	isTerminalOutput_Frame()
 }
 
-type AgentTerminalFrame_Opened struct {
+type TerminalOutput_Opened struct {
 	Opened *TerminalOpened `protobuf:"bytes,1,opt,name=opened,proto3,oneof"`
 }
 
-type AgentTerminalFrame_Output struct {
+type TerminalOutput_Output struct {
 	Output []byte `protobuf:"bytes,2,opt,name=output,proto3,oneof"`
 }
 
-type AgentTerminalFrame_Closed struct {
+type TerminalOutput_Closed struct {
 	Closed *TerminalClosed `protobuf:"bytes,3,opt,name=closed,proto3,oneof"`
 }
 
-func (*AgentTerminalFrame_Opened) isAgentTerminalFrame_Frame() {}
+func (*TerminalOutput_Opened) isTerminalOutput_Frame() {}
 
-func (*AgentTerminalFrame_Output) isAgentTerminalFrame_Frame() {}
+func (*TerminalOutput_Output) isTerminalOutput_Frame() {}
 
-func (*AgentTerminalFrame_Closed) isAgentTerminalFrame_Frame() {}
+func (*TerminalOutput_Closed) isTerminalOutput_Frame() {}
 
 type TerminalOpened struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1191,31 +1191,31 @@ func (x *TerminalOpened) GetAttachId() string {
 	return ""
 }
 
-type DaemonTerminalFrame struct {
+type TerminalInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Frame:
 	//
-	//	*DaemonTerminalFrame_Input
-	//	*DaemonTerminalFrame_Resize
-	Frame         isDaemonTerminalFrame_Frame `protobuf_oneof:"frame"`
+	//	*TerminalInput_Input
+	//	*TerminalInput_Resize
+	Frame         isTerminalInput_Frame `protobuf_oneof:"frame"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DaemonTerminalFrame) Reset() {
-	*x = DaemonTerminalFrame{}
+func (x *TerminalInput) Reset() {
+	*x = TerminalInput{}
 	mi := &file_kodo_v1_agent_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *DaemonTerminalFrame) String() string {
+func (x *TerminalInput) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*DaemonTerminalFrame) ProtoMessage() {}
+func (*TerminalInput) ProtoMessage() {}
 
-func (x *DaemonTerminalFrame) ProtoReflect() protoreflect.Message {
+func (x *TerminalInput) ProtoReflect() protoreflect.Message {
 	mi := &file_kodo_v1_agent_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1227,64 +1227,64 @@ func (x *DaemonTerminalFrame) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use DaemonTerminalFrame.ProtoReflect.Descriptor instead.
-func (*DaemonTerminalFrame) Descriptor() ([]byte, []int) {
+// Deprecated: Use TerminalInput.ProtoReflect.Descriptor instead.
+func (*TerminalInput) Descriptor() ([]byte, []int) {
 	return file_kodo_v1_agent_proto_rawDescGZIP(), []int{17}
 }
 
-func (x *DaemonTerminalFrame) GetFrame() isDaemonTerminalFrame_Frame {
+func (x *TerminalInput) GetFrame() isTerminalInput_Frame {
 	if x != nil {
 		return x.Frame
 	}
 	return nil
 }
 
-func (x *DaemonTerminalFrame) GetInput() []byte {
+func (x *TerminalInput) GetInput() []byte {
 	if x != nil {
-		if x, ok := x.Frame.(*DaemonTerminalFrame_Input); ok {
+		if x, ok := x.Frame.(*TerminalInput_Input); ok {
 			return x.Input
 		}
 	}
 	return nil
 }
 
-func (x *DaemonTerminalFrame) GetResize() *TerminalSize {
+func (x *TerminalInput) GetResize() *TerminalSize {
 	if x != nil {
-		if x, ok := x.Frame.(*DaemonTerminalFrame_Resize); ok {
+		if x, ok := x.Frame.(*TerminalInput_Resize); ok {
 			return x.Resize
 		}
 	}
 	return nil
 }
 
-type isDaemonTerminalFrame_Frame interface {
-	isDaemonTerminalFrame_Frame()
+type isTerminalInput_Frame interface {
+	isTerminalInput_Frame()
 }
 
-type DaemonTerminalFrame_Input struct {
+type TerminalInput_Input struct {
 	Input []byte `protobuf:"bytes,1,opt,name=input,proto3,oneof"`
 }
 
-type DaemonTerminalFrame_Resize struct {
+type TerminalInput_Resize struct {
 	Resize *TerminalSize `protobuf:"bytes,2,opt,name=resize,proto3,oneof"`
 }
 
-func (*DaemonTerminalFrame_Input) isDaemonTerminalFrame_Frame() {}
+func (*TerminalInput_Input) isTerminalInput_Frame() {}
 
-func (*DaemonTerminalFrame_Resize) isDaemonTerminalFrame_Frame() {}
+func (*TerminalInput_Resize) isTerminalInput_Frame() {}
 
 var File_kodo_v1_agent_proto protoreflect.FileDescriptor
 
 const file_kodo_v1_agent_proto_rawDesc = "" +
 	"\n" +
-	"\x13kodo/v1/agent.proto\x12\akodo.v1\x1a\x14kodo/v1/common.proto\"\xf8\x01\n" +
-	"\fAgentMessage\x12&\n" +
+	"\x13kodo/v1/agent.proto\x12\akodo.v1\x1a\x14kodo/v1/common.proto\"\xf6\x01\n" +
+	"\vAgentReport\x12&\n" +
 	"\x05hello\x18\x01 \x01(\v2\x0e.kodo.v1.HelloH\x00R\x05hello\x123\n" +
 	"\n" +
 	"full_state\x18\x02 \x01(\v2\x12.kodo.v1.FullStateH\x00R\tfullState\x12?\n" +
 	"\x0esession_update\x18\x03 \x01(\v2\x16.kodo.v1.SessionUpdateH\x00R\rsessionUpdate\x12?\n" +
-	"\x0ecommand_result\x18\x04 \x01(\v2\x16.kodo.v1.CommandResultH\x00R\rcommandResultB\t\n" +
-	"\amessage\"W\n" +
+	"\x0ecommand_result\x18\x04 \x01(\v2\x16.kodo.v1.CommandResultH\x00R\rcommandResultB\b\n" +
+	"\x06report\"W\n" +
 	"\x05Hello\x12)\n" +
 	"\x10protocol_version\x18\x01 \x01(\rR\x0fprotocolVersion\x12#\n" +
 	"\ragent_version\x18\x02 \x01(\tR\fagentVersion\"g\n" +
@@ -1307,8 +1307,8 @@ const file_kodo_v1_agent_proto_rawDesc = "" +
 	"\x06branch\x18\x01 \x01(\tR\x06branch\x12#\n" +
 	"\rworktree_path\x18\x02 \x01(\tR\fworktreePath\")\n" +
 	"\rCommandFailed\x12\x18\n" +
-	"\amessage\x18\x01 \x01(\tR\amessage\"\xc8\x03\n" +
-	"\rDaemonMessage\x12\x1d\n" +
+	"\amessage\x18\x01 \x01(\tR\amessage\"\xc7\x03\n" +
+	"\fAgentCommand\x12\x1d\n" +
 	"\n" +
 	"request_id\x18\x01 \x01(\tR\trequestId\x12B\n" +
 	"\x0fcreate_worktree\x18\x02 \x01(\v2\x17.kodo.v1.CreateWorktreeH\x00R\x0ecreateWorktree\x12B\n" +
@@ -1348,21 +1348,21 @@ const file_kodo_v1_agent_proto_rawDesc = "" +
 	"\tattach_id\x18\x01 \x01(\tR\battachId\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x02 \x01(\tR\tsessionId\x12)\n" +
-	"\x04size\x18\x03 \x01(\v2\x15.kodo.v1.TerminalSizeR\x04size\"\x9d\x01\n" +
-	"\x12AgentTerminalFrame\x121\n" +
+	"\x04size\x18\x03 \x01(\v2\x15.kodo.v1.TerminalSizeR\x04size\"\x99\x01\n" +
+	"\x0eTerminalOutput\x121\n" +
 	"\x06opened\x18\x01 \x01(\v2\x17.kodo.v1.TerminalOpenedH\x00R\x06opened\x12\x18\n" +
 	"\x06output\x18\x02 \x01(\fH\x00R\x06output\x121\n" +
 	"\x06closed\x18\x03 \x01(\v2\x17.kodo.v1.TerminalClosedH\x00R\x06closedB\a\n" +
 	"\x05frame\"-\n" +
 	"\x0eTerminalOpened\x12\x1b\n" +
-	"\tattach_id\x18\x01 \x01(\tR\battachId\"g\n" +
-	"\x13DaemonTerminalFrame\x12\x16\n" +
+	"\tattach_id\x18\x01 \x01(\tR\battachId\"a\n" +
+	"\rTerminalInput\x12\x16\n" +
 	"\x05input\x18\x01 \x01(\fH\x00R\x05input\x12/\n" +
 	"\x06resize\x18\x02 \x01(\v2\x15.kodo.v1.TerminalSizeH\x00R\x06resizeB\a\n" +
-	"\x05frame2\x97\x01\n" +
-	"\fAgentService\x12<\n" +
-	"\aConnect\x12\x15.kodo.v1.AgentMessage\x1a\x16.kodo.v1.DaemonMessage(\x010\x01\x12I\n" +
-	"\bTerminal\x12\x1b.kodo.v1.AgentTerminalFrame\x1a\x1c.kodo.v1.DaemonTerminalFrame(\x010\x01B\x85\x01\n" +
+	"\x05frame2\x8b\x01\n" +
+	"\fAgentService\x12:\n" +
+	"\aConnect\x12\x14.kodo.v1.AgentReport\x1a\x15.kodo.v1.AgentCommand(\x010\x01\x12?\n" +
+	"\bTerminal\x12\x17.kodo.v1.TerminalOutput\x1a\x16.kodo.v1.TerminalInput(\x010\x01B\x85\x01\n" +
 	"\vcom.kodo.v1B\n" +
 	"AgentProtoP\x01Z-github.com/pavelpuchok/kodo/pb/kodo/v1;kodov1\xa2\x02\x03KXX\xaa\x02\aKodo.V1\xca\x02\aKodo\\V1\xe2\x02\x13Kodo\\V1\\GPBMetadata\xea\x02\bKodo::V1b\x06proto3"
 
@@ -1380,34 +1380,34 @@ func file_kodo_v1_agent_proto_rawDescGZIP() []byte {
 
 var file_kodo_v1_agent_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_kodo_v1_agent_proto_goTypes = []any{
-	(*AgentMessage)(nil),        // 0: kodo.v1.AgentMessage
-	(*Hello)(nil),               // 1: kodo.v1.Hello
-	(*FullState)(nil),           // 2: kodo.v1.FullState
-	(*SessionUpdate)(nil),       // 3: kodo.v1.SessionUpdate
-	(*CommandResult)(nil),       // 4: kodo.v1.CommandResult
-	(*CommandSucceeded)(nil),    // 5: kodo.v1.CommandSucceeded
-	(*WorktreeCreated)(nil),     // 6: kodo.v1.WorktreeCreated
-	(*CommandFailed)(nil),       // 7: kodo.v1.CommandFailed
-	(*DaemonMessage)(nil),       // 8: kodo.v1.DaemonMessage
-	(*CreateWorktree)(nil),      // 9: kodo.v1.CreateWorktree
-	(*RemoveWorktree)(nil),      // 10: kodo.v1.RemoveWorktree
-	(*StartAgentSession)(nil),   // 11: kodo.v1.StartAgentSession
-	(*ResumeAgentSession)(nil),  // 12: kodo.v1.ResumeAgentSession
-	(*StopAgentSession)(nil),    // 13: kodo.v1.StopAgentSession
-	(*OpenTerminal)(nil),        // 14: kodo.v1.OpenTerminal
-	(*AgentTerminalFrame)(nil),  // 15: kodo.v1.AgentTerminalFrame
-	(*TerminalOpened)(nil),      // 16: kodo.v1.TerminalOpened
-	(*DaemonTerminalFrame)(nil), // 17: kodo.v1.DaemonTerminalFrame
-	(*Project)(nil),             // 18: kodo.v1.Project
-	(*Session)(nil),             // 19: kodo.v1.Session
-	(*TerminalSize)(nil),        // 20: kodo.v1.TerminalSize
-	(*TerminalClosed)(nil),      // 21: kodo.v1.TerminalClosed
+	(*AgentReport)(nil),        // 0: kodo.v1.AgentReport
+	(*Hello)(nil),              // 1: kodo.v1.Hello
+	(*FullState)(nil),          // 2: kodo.v1.FullState
+	(*SessionUpdate)(nil),      // 3: kodo.v1.SessionUpdate
+	(*CommandResult)(nil),      // 4: kodo.v1.CommandResult
+	(*CommandSucceeded)(nil),   // 5: kodo.v1.CommandSucceeded
+	(*WorktreeCreated)(nil),    // 6: kodo.v1.WorktreeCreated
+	(*CommandFailed)(nil),      // 7: kodo.v1.CommandFailed
+	(*AgentCommand)(nil),       // 8: kodo.v1.AgentCommand
+	(*CreateWorktree)(nil),     // 9: kodo.v1.CreateWorktree
+	(*RemoveWorktree)(nil),     // 10: kodo.v1.RemoveWorktree
+	(*StartAgentSession)(nil),  // 11: kodo.v1.StartAgentSession
+	(*ResumeAgentSession)(nil), // 12: kodo.v1.ResumeAgentSession
+	(*StopAgentSession)(nil),   // 13: kodo.v1.StopAgentSession
+	(*OpenTerminal)(nil),       // 14: kodo.v1.OpenTerminal
+	(*TerminalOutput)(nil),     // 15: kodo.v1.TerminalOutput
+	(*TerminalOpened)(nil),     // 16: kodo.v1.TerminalOpened
+	(*TerminalInput)(nil),      // 17: kodo.v1.TerminalInput
+	(*Project)(nil),            // 18: kodo.v1.Project
+	(*Session)(nil),            // 19: kodo.v1.Session
+	(*TerminalSize)(nil),       // 20: kodo.v1.TerminalSize
+	(*TerminalClosed)(nil),     // 21: kodo.v1.TerminalClosed
 }
 var file_kodo_v1_agent_proto_depIdxs = []int32{
-	1,  // 0: kodo.v1.AgentMessage.hello:type_name -> kodo.v1.Hello
-	2,  // 1: kodo.v1.AgentMessage.full_state:type_name -> kodo.v1.FullState
-	3,  // 2: kodo.v1.AgentMessage.session_update:type_name -> kodo.v1.SessionUpdate
-	4,  // 3: kodo.v1.AgentMessage.command_result:type_name -> kodo.v1.CommandResult
+	1,  // 0: kodo.v1.AgentReport.hello:type_name -> kodo.v1.Hello
+	2,  // 1: kodo.v1.AgentReport.full_state:type_name -> kodo.v1.FullState
+	3,  // 2: kodo.v1.AgentReport.session_update:type_name -> kodo.v1.SessionUpdate
+	4,  // 3: kodo.v1.AgentReport.command_result:type_name -> kodo.v1.CommandResult
 	18, // 4: kodo.v1.FullState.projects:type_name -> kodo.v1.Project
 	19, // 5: kodo.v1.FullState.sessions:type_name -> kodo.v1.Session
 	19, // 6: kodo.v1.SessionUpdate.session:type_name -> kodo.v1.Session
@@ -1415,20 +1415,20 @@ var file_kodo_v1_agent_proto_depIdxs = []int32{
 	7,  // 8: kodo.v1.CommandResult.failed:type_name -> kodo.v1.CommandFailed
 	6,  // 9: kodo.v1.CommandSucceeded.worktree_created:type_name -> kodo.v1.WorktreeCreated
 	19, // 10: kodo.v1.CommandSucceeded.session:type_name -> kodo.v1.Session
-	9,  // 11: kodo.v1.DaemonMessage.create_worktree:type_name -> kodo.v1.CreateWorktree
-	10, // 12: kodo.v1.DaemonMessage.remove_worktree:type_name -> kodo.v1.RemoveWorktree
-	11, // 13: kodo.v1.DaemonMessage.start_session:type_name -> kodo.v1.StartAgentSession
-	12, // 14: kodo.v1.DaemonMessage.resume_session:type_name -> kodo.v1.ResumeAgentSession
-	13, // 15: kodo.v1.DaemonMessage.stop_session:type_name -> kodo.v1.StopAgentSession
-	14, // 16: kodo.v1.DaemonMessage.open_terminal:type_name -> kodo.v1.OpenTerminal
+	9,  // 11: kodo.v1.AgentCommand.create_worktree:type_name -> kodo.v1.CreateWorktree
+	10, // 12: kodo.v1.AgentCommand.remove_worktree:type_name -> kodo.v1.RemoveWorktree
+	11, // 13: kodo.v1.AgentCommand.start_session:type_name -> kodo.v1.StartAgentSession
+	12, // 14: kodo.v1.AgentCommand.resume_session:type_name -> kodo.v1.ResumeAgentSession
+	13, // 15: kodo.v1.AgentCommand.stop_session:type_name -> kodo.v1.StopAgentSession
+	14, // 16: kodo.v1.AgentCommand.open_terminal:type_name -> kodo.v1.OpenTerminal
 	20, // 17: kodo.v1.OpenTerminal.size:type_name -> kodo.v1.TerminalSize
-	16, // 18: kodo.v1.AgentTerminalFrame.opened:type_name -> kodo.v1.TerminalOpened
-	21, // 19: kodo.v1.AgentTerminalFrame.closed:type_name -> kodo.v1.TerminalClosed
-	20, // 20: kodo.v1.DaemonTerminalFrame.resize:type_name -> kodo.v1.TerminalSize
-	0,  // 21: kodo.v1.AgentService.Connect:input_type -> kodo.v1.AgentMessage
-	15, // 22: kodo.v1.AgentService.Terminal:input_type -> kodo.v1.AgentTerminalFrame
-	8,  // 23: kodo.v1.AgentService.Connect:output_type -> kodo.v1.DaemonMessage
-	17, // 24: kodo.v1.AgentService.Terminal:output_type -> kodo.v1.DaemonTerminalFrame
+	16, // 18: kodo.v1.TerminalOutput.opened:type_name -> kodo.v1.TerminalOpened
+	21, // 19: kodo.v1.TerminalOutput.closed:type_name -> kodo.v1.TerminalClosed
+	20, // 20: kodo.v1.TerminalInput.resize:type_name -> kodo.v1.TerminalSize
+	0,  // 21: kodo.v1.AgentService.Connect:input_type -> kodo.v1.AgentReport
+	15, // 22: kodo.v1.AgentService.Terminal:input_type -> kodo.v1.TerminalOutput
+	8,  // 23: kodo.v1.AgentService.Connect:output_type -> kodo.v1.AgentCommand
+	17, // 24: kodo.v1.AgentService.Terminal:output_type -> kodo.v1.TerminalInput
 	23, // [23:25] is the sub-list for method output_type
 	21, // [21:23] is the sub-list for method input_type
 	21, // [21:21] is the sub-list for extension type_name
@@ -1443,10 +1443,10 @@ func file_kodo_v1_agent_proto_init() {
 	}
 	file_kodo_v1_common_proto_init()
 	file_kodo_v1_agent_proto_msgTypes[0].OneofWrappers = []any{
-		(*AgentMessage_Hello)(nil),
-		(*AgentMessage_FullState)(nil),
-		(*AgentMessage_SessionUpdate)(nil),
-		(*AgentMessage_CommandResult)(nil),
+		(*AgentReport_Hello)(nil),
+		(*AgentReport_FullState)(nil),
+		(*AgentReport_SessionUpdate)(nil),
+		(*AgentReport_CommandResult)(nil),
 	}
 	file_kodo_v1_agent_proto_msgTypes[4].OneofWrappers = []any{
 		(*CommandResult_Succeeded)(nil),
@@ -1457,21 +1457,21 @@ func file_kodo_v1_agent_proto_init() {
 		(*CommandSucceeded_Session)(nil),
 	}
 	file_kodo_v1_agent_proto_msgTypes[8].OneofWrappers = []any{
-		(*DaemonMessage_CreateWorktree)(nil),
-		(*DaemonMessage_RemoveWorktree)(nil),
-		(*DaemonMessage_StartSession)(nil),
-		(*DaemonMessage_ResumeSession)(nil),
-		(*DaemonMessage_StopSession)(nil),
-		(*DaemonMessage_OpenTerminal)(nil),
+		(*AgentCommand_CreateWorktree)(nil),
+		(*AgentCommand_RemoveWorktree)(nil),
+		(*AgentCommand_StartSession)(nil),
+		(*AgentCommand_ResumeSession)(nil),
+		(*AgentCommand_StopSession)(nil),
+		(*AgentCommand_OpenTerminal)(nil),
 	}
 	file_kodo_v1_agent_proto_msgTypes[15].OneofWrappers = []any{
-		(*AgentTerminalFrame_Opened)(nil),
-		(*AgentTerminalFrame_Output)(nil),
-		(*AgentTerminalFrame_Closed)(nil),
+		(*TerminalOutput_Opened)(nil),
+		(*TerminalOutput_Output)(nil),
+		(*TerminalOutput_Closed)(nil),
 	}
 	file_kodo_v1_agent_proto_msgTypes[17].OneofWrappers = []any{
-		(*DaemonTerminalFrame_Input)(nil),
-		(*DaemonTerminalFrame_Resize)(nil),
+		(*TerminalInput_Input)(nil),
+		(*TerminalInput_Resize)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
