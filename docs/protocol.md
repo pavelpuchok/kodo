@@ -50,9 +50,6 @@ sequenceDiagram
     A->>D: Hello{protocol_version, agent_version}
     Note over D: host name comes from the token.<br/>protocol_version mismatch → FAILED_PRECONDITION, stream closed
     D-->>D: host online
-    loop updates buffered while kodod was unreachable, oldest first
-        A->>D: SessionUpdate{session}
-    end
     A->>D: FullState{projects, sessions}
     Note over D: reconcile, then resend pending commands
     D->>A: commands still waiting for a result (same request_id)
@@ -66,10 +63,11 @@ sequenceDiagram
 - **Protocol version.** `Hello.protocol_version` is the version of this contract.
   `kodod` accepts only the version it implements and closes the stream with
   `FAILED_PRECONDITION` otherwise. The current version is `1`.
-- **Buffered updates.** While `kodod` is unreachable the agent keeps working and
-  queues `SessionUpdate`s in a bounded buffer (oldest dropped on overflow). They are
-  sent before `FullState` so that `kodod` sees every transition and can raise
-  notifications for it.
+- **No buffering.** While `kodod` is unreachable the agent keeps its sessions
+  running but sends nothing. `FullState` is always the first message after `Hello`
+  and carries the current state; `SessionUpdate`s follow only for changes made after
+  it. A transition that happened and was superseded while the link was down is not
+  reported.
 - **Reconcile.** `FullState` is the complete truth about the host:
   - its projects replace the mirrored projects of this host (removed ones produce
     `ProjectRemoved` for clients);
@@ -117,8 +115,8 @@ increments `Session.run`.
 on every change of the session, across runs and agent restarts. `kodod` applies a
 `Session` from `SessionUpdate`, `FullState` or `CommandSucceeded` only if its
 `revision` is greater than the stored one, and drops it otherwise. This keeps a late
-update from a previous run, or a buffered update replayed after reconnect, from
-overwriting newer state.
+update from a previous run, or a message from an already broken connection that
+`kodod` processes after the new `FullState`, from overwriting newer state.
 
 `Session.termination` is set when `state` is `EXITED` and the exit is known:
 `exit_code` for a normal exit, `exit_signal` (e.g. `SIGKILL`) for a process killed
@@ -248,7 +246,10 @@ last resize wins.
 ## Notifications
 
 `kodod` raises notifications from applied state changes, stores them and publishes
-them through `Watch` as `notification_updated`.
+them through `Watch` as `notification_updated`. A change is the difference between
+the stored session and the applied one, whether it comes from a `SessionUpdate` or
+from `FullState` after a reconnect: a session stored as `WORKING` and reported as
+`IDLE` in `FullState` raises `TURN_FINISHED`.
 
 | Kind | Trigger |
 | --- | --- |

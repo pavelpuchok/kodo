@@ -140,7 +140,7 @@ Each responsibility belongs to exactly one component.
   `UserPromptSubmit`, `Notification`, `Stop`, `SessionEnd`) that call
   `kodo-agent hook`, which reports to the agent over a local unix socket; reads the
   JSONL transcript as a fallback; normalises everything to kodo session statuses.
-- Keeps working while `kodod` is unreachable and buffers events until it reconnects.
+- Keeps working while `kodod` is unreachable and sends its full state when it reconnects.
 
 **Does not:**
 
