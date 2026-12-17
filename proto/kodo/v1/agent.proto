@@ -1,0 +1,122 @@
+syntax = "proto3";
+
+package kodo.v1;
+
+import "kodo/v1/common.proto";
+
+service AgentService {
+  rpc Connect(stream AgentReport) returns (stream AgentCommand);
+  rpc Terminal(stream TerminalOutput) returns (stream TerminalInput);
+}
+
+message AgentReport {
+  oneof report {
+    Hello hello = 1;
+    FullState full_state = 2;
+    SessionUpdate session_update = 3;
+    CommandResult command_result = 4;
+  }
+}
+
+message Hello {
+  uint32 protocol_version = 1;
+  string agent_version = 2;
+}
+
+message FullState {
+  repeated Project projects = 1;
+  repeated Session sessions = 2;
+}
+
+message SessionUpdate {
+  Session session = 1;
+}
+
+message CommandResult {
+  string request_id = 1;
+  oneof outcome {
+    CommandSucceeded succeeded = 2;
+    CommandFailed failed = 3;
+  }
+}
+
+message CommandSucceeded {
+  oneof payload {
+    WorktreeCreated worktree_created = 1;
+    Session session = 2;
+  }
+}
+
+message WorktreeCreated {
+  string branch = 1;
+  string worktree_path = 2;
+}
+
+message CommandFailed {
+  string message = 1;
+}
+
+message AgentCommand {
+  string request_id = 1;
+  oneof command {
+    CreateWorktree create_worktree = 2;
+    RemoveWorktree remove_worktree = 3;
+    StartAgentSession start_session = 4;
+    ResumeAgentSession resume_session = 5;
+    StopAgentSession stop_session = 6;
+    OpenTerminal open_terminal = 7;
+  }
+}
+
+message CreateWorktree {
+  string project_id = 1;
+  string task_id = 2;
+  string task_title = 3;
+}
+
+message RemoveWorktree {
+  string project_id = 1;
+  string task_id = 2;
+}
+
+message StartAgentSession {
+  string session_id = 1;
+  string task_id = 2;
+  string project_id = 3;
+  string prompt = 4;
+}
+
+message ResumeAgentSession {
+  string session_id = 1;
+  string task_id = 2;
+  string project_id = 3;
+}
+
+message StopAgentSession {
+  string session_id = 1;
+}
+
+message OpenTerminal {
+  string attach_id = 1;
+  string session_id = 2;
+  TerminalSize size = 3;
+}
+
+message TerminalOutput {
+  oneof frame {
+    TerminalOpened opened = 1;
+    bytes output = 2;
+    TerminalClosed closed = 3;
+  }
+}
+
+message TerminalOpened {
+  string attach_id = 1;
+}
+
+message TerminalInput {
+  oneof frame {
+    bytes input = 1;
+    TerminalSize resize = 2;
+  }
+}

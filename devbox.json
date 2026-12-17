@@ -9,7 +9,8 @@
     "sqlc@latest",
     "sql-migrate@latest",
     "jdk21@latest",
-    "gradle@latest"
+    "gradle@latest",
+    "mermaid-cli@latest"
   ],
   "env": {
     "CGO_ENABLED": "0"
@@ -24,8 +25,10 @@
         "go test ./..."
       ],
       "lint": [
+        "buf lint",
         "go vet ./...",
-        "govulncheck ./..."
+        "govulncheck ./...",
+        "out=$(mktemp -d) && trap 'rm -rf \"$out\"' EXIT && for f in docs/*.md; do mmdc -q -i \"$f\" -o \"$out/$(basename \"$f\")\" || exit 1; done"
       ],
       "build": [
         "go build -o bin/ ./cmd/..."

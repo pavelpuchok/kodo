@@ -140,7 +140,7 @@ Each responsibility belongs to exactly one component.
   `UserPromptSubmit`, `Notification`, `Stop`, `SessionEnd`) that call
   `kodo-agent hook`, which reports to the agent over a local unix socket; reads the
   JSONL transcript as a fallback; normalises everything to kodo session statuses.
-- Keeps working while `kodod` is unreachable and buffers events until it reconnects.
+- Keeps working while `kodod` is unreachable and sends its full state when it reconnects.
 
 **Does not:**
 
@@ -169,7 +169,9 @@ Each responsibility belongs to exactly one component.
 
 - **Client ↔ `kodod`** and **`kodo-agent` ↔ `kodod`**: gRPC with bidirectional
   streams (Go on the server side, grpc-kotlin in clients).
-- **Protobuf definitions** live in `proto/` and are shared by all components.
+- **Protobuf definitions** live in `proto/` and are shared by all components. Their
+  behaviour (handshake, commands, ordering, flows) is described in
+  [docs/protocol.md](docs/protocol.md).
 - **Hook → `kodo-agent`**: JSON over a local unix socket.
 - **`kodod` storage**: SQLite.
 - **`kodo-agent` storage**: a local config file (projects) and a state file (sessions).
@@ -209,7 +211,7 @@ command through it:
 ```
 devbox run build   # build kodod and kodo-agent into bin/
 devbox run test    # go test ./...
-devbox run lint    # go vet, govulncheck
+devbox run lint    # buf lint, go vet, govulncheck, mermaid diagrams in docs/
 devbox run gen     # generate Go code from proto/ with buf
 ```
 

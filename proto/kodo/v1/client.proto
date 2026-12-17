@@ -1,0 +1,149 @@
+syntax = "proto3";
+
+package kodo.v1;
+
+import "google/protobuf/timestamp.proto";
+import "kodo/v1/common.proto";
+
+service ClientService {
+  rpc Watch(WatchRequest) returns (stream WatchResponse);
+  rpc CreateTask(CreateTaskRequest) returns (CreateTaskResponse);
+  rpc MarkTaskDone(MarkTaskDoneRequest) returns (MarkTaskDoneResponse);
+  rpc StartSession(StartSessionRequest) returns (StartSessionResponse);
+  rpc ResumeSession(ResumeSessionRequest) returns (ResumeSessionResponse);
+  rpc StopSession(StopSessionRequest) returns (StopSessionResponse);
+  rpc ListNotifications(ListNotificationsRequest) returns (ListNotificationsResponse);
+  rpc MarkNotificationsRead(MarkNotificationsReadRequest) returns (MarkNotificationsReadResponse);
+  rpc Attach(stream AttachRequest) returns (stream AttachResponse);
+}
+
+message WatchRequest {}
+
+message WatchResponse {
+  oneof event {
+    Snapshot snapshot = 1;
+    Host host_updated = 2;
+    HostRemoved host_removed = 3;
+    Project project_updated = 4;
+    ProjectRemoved project_removed = 5;
+    Task task_updated = 6;
+    Session session_updated = 7;
+    Notification notification_updated = 8;
+  }
+}
+
+message Snapshot {
+  repeated Host hosts = 1;
+  repeated Project projects = 2;
+  repeated Task tasks = 3;
+  repeated Session sessions = 4;
+}
+
+message HostRemoved {
+  string host_name = 1;
+}
+
+message ProjectRemoved {
+  string host_name = 1;
+  string project_id = 2;
+}
+
+enum NotificationKind {
+  NOTIFICATION_KIND_UNSPECIFIED = 0;
+  NOTIFICATION_KIND_WAITING_INPUT = 1;
+  NOTIFICATION_KIND_TURN_FINISHED = 2;
+  NOTIFICATION_KIND_SESSION_EXITED = 3;
+  NOTIFICATION_KIND_SESSION_FAILED = 4;
+  NOTIFICATION_KIND_HOST_OFFLINE = 5;
+}
+
+message Notification {
+  string id = 1;
+  NotificationKind kind = 2;
+  string host_name = 3;
+  string task_id = 4;
+  string session_id = 5;
+  string title = 6;
+  string body = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp read_at = 9;
+}
+
+message CreateTaskRequest {
+  string host_name = 1;
+  string project_id = 2;
+  string title = 3;
+  string prompt = 4;
+}
+
+message CreateTaskResponse {
+  Task task = 1;
+  Session session = 2;
+}
+
+message MarkTaskDoneRequest {
+  string task_id = 1;
+}
+
+message MarkTaskDoneResponse {
+  Task task = 1;
+}
+
+message StartSessionRequest {
+  string task_id = 1;
+  string prompt = 2;
+}
+
+message StartSessionResponse {
+  Session session = 1;
+}
+
+message ResumeSessionRequest {
+  string session_id = 1;
+}
+
+message ResumeSessionResponse {
+  Session session = 1;
+}
+
+message StopSessionRequest {
+  string session_id = 1;
+}
+
+message StopSessionResponse {}
+
+message ListNotificationsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListNotificationsResponse {
+  repeated Notification notifications = 1;
+  string next_page_token = 2;
+}
+
+message MarkNotificationsReadRequest {
+  repeated string notification_ids = 1;
+}
+
+message MarkNotificationsReadResponse {}
+
+message AttachRequest {
+  oneof frame {
+    AttachStart start = 1;
+    bytes input = 2;
+    TerminalSize resize = 3;
+  }
+}
+
+message AttachStart {
+  string session_id = 1;
+  TerminalSize size = 2;
+}
+
+message AttachResponse {
+  oneof frame {
+    bytes output = 1;
+    TerminalClosed closed = 2;
+  }
+}
