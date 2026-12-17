@@ -1,0 +1,380 @@
+{
+  "lockfile_version": "1",
+  "packages": {
+    "buf@latest": {
+      "last_modified": "2026-12-15T06:00:05Z",
+      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#buf",
+      "source": "devbox-search",
+      "version": "1.76.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/z93bl1xckyakiakspnzh7ki4mz3rgmcq-buf-1.76.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/z93bl1xckyakiakspnzh7ki4mz3rgmcq-buf-1.76.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/krn04jrxzy7w23npd4km53pr0mq8d08j-buf-1.76.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/krn04jrxzy7w23npd4km53pr0mq8d08j-buf-1.76.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/vmii8vihp1rmdkbl7jcjpig7npr2lsaa-buf-1.76.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/vmii8vihp1rmdkbl7jcjpig7npr2lsaa-buf-1.76.0"
+        }
+      }
+    },
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2026-11-16T14:48:49Z",
+      "resolved": "github:NixOS/nixpkgs/e21fec321d73511849707a7585e4ea155ee4bf40?lastModified=1794840529&narHash=sha256-ySrWnmZB5UsZTYGHHnBjllT05O5iFjElCRS%2BmabtfP0%3D"
+    },
+    "go@latest": {
+      "last_modified": "2026-12-15T06:00:05Z",
+      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#go",
+      "source": "devbox-search",
+      "version": "1.27.4",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/cq4aapfqc2accv4q3s3y0cpx9bkn09as-go-1.27.4",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/cq4aapfqc2accv4q3s3y0cpx9bkn09as-go-1.27.4"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/92zssd8lndv5r3p3yils8iyl19wy51vy-go-1.27.4",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/92zssd8lndv5r3p3yils8iyl19wy51vy-go-1.27.4"
+        }
+      }
+    },
+    "govulncheck@latest": {
+      "last_modified": "2026-12-15T06:00:05Z",
+      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#govulncheck",
+      "source": "devbox-search",
+      "version": "1.11.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/qvrlc95jxb4m14ahhg15p5y67m57rg2b-govulncheck-1.11.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/qvrlc95jxb4m14ahhg15p5y67m57rg2b-govulncheck-1.11.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/9r54ijd2n95jpqdghp4aic18fwx4y7w4-govulncheck-1.11.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/9r54ijd2n95jpqdghp4aic18fwx4y7w4-govulncheck-1.11.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/npfirq9a8a83xd5aybqjvb4icv4s4zya-govulncheck-1.11.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/npfirq9a8a83xd5aybqjvb4icv4s4zya-govulncheck-1.11.0"
+        }
+      }
+    },
+    "gradle@latest": {
+      "last_modified": "2026-12-15T06:00:05Z",
+      "plugin_version": "0.0.1",
+      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#gradle",
+      "source": "devbox-search",
+      "version": "8.14.9",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/vag28chl9sdlkhdqcxga88fny69w3z8s-gradle-8.14.9",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/vag28chl9sdlkhdqcxga88fny69w3z8s-gradle-8.14.9"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/2h6m9c5ld315r6qn0z0rcmyr4i171fzy-gradle-8.14.9",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/2h6m9c5ld315r6qn0z0rcmyr4i171fzy-gradle-8.14.9"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/dapz53g7p5vpkdlsgyx5myxclsqqmvbq-gradle-8.14.9",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/dapz53g7p5vpkdlsgyx5myxclsqqmvbq-gradle-8.14.9"
+        }
+      }
+    },
+    "jdk21@latest": {
+      "last_modified": "2026-12-15T06:00:05Z",
+      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#jdk",
+      "source": "devbox-search",
+      "version": "21.0.13.1+2",
+      "systems": {
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/b0gr0i32k8yib4r9hynv1qwgngsx7iff-openjdk-21.0.13.1+2",
+              "default": true
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/p1mp0lnfl9jb82mv8hyy87kpv2rb09bg-openjdk-21.0.13.1+2-debug"
+            }
+          ],
+          "store_path": "/nix/store/b0gr0i32k8yib4r9hynv1qwgngsx7iff-openjdk-21.0.13.1+2"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/riggdjaxhxdg4xglph67i55g8kwndv8l-openjdk-21.0.13.1+2",
+              "default": true
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/7a2ngmzmzalw1f63l53n2n8zq56rq30z-openjdk-21.0.13.1+2-debug"
+            }
+          ],
+          "store_path": "/nix/store/riggdjaxhxdg4xglph67i55g8kwndv8l-openjdk-21.0.13.1+2"
+        }
+      }
+    },
+    "protoc-gen-go-grpc@latest": {
+      "last_modified": "2026-12-15T06:00:05Z",
+      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#protoc-gen-go-grpc",
+      "source": "devbox-search",
+      "version": "1.6.2",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/ijik4vxw2r22515mfrypxs7gr0xssdsr-protoc-gen-go-grpc-1.6.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/ijik4vxw2r22515mfrypxs7gr0xssdsr-protoc-gen-go-grpc-1.6.2"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/g5wff4nv3xhb09xlnqiqz0ma6w82zqrk-protoc-gen-go-grpc-1.6.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/g5wff4nv3xhb09xlnqiqz0ma6w82zqrk-protoc-gen-go-grpc-1.6.2"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/byw734bzqqnn42qwspx3hpm5yv35gyl7-protoc-gen-go-grpc-1.6.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/byw734bzqqnn42qwspx3hpm5yv35gyl7-protoc-gen-go-grpc-1.6.2"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/xnnc49pcrlrhbny23y5q1089vx3k5cji-protoc-gen-go-grpc-1.6.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/xnnc49pcrlrhbny23y5q1089vx3k5cji-protoc-gen-go-grpc-1.6.2"
+        }
+      }
+    },
+    "protoc-gen-go@latest": {
+      "last_modified": "2026-12-15T06:00:05Z",
+      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#protoc-gen-go",
+      "source": "devbox-search",
+      "version": "1.36.12",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/sld1jndivf8mfgx6v0dx3kai55y1kkvs-protoc-gen-go-1.36.12",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/sld1jndivf8mfgx6v0dx3kai55y1kkvs-protoc-gen-go-1.36.12"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/kv5av57660i6wmx7b6g82hssv2wpjyv4-protoc-gen-go-1.36.12",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/kv5av57660i6wmx7b6g82hssv2wpjyv4-protoc-gen-go-1.36.12"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/jvzfr7yn2pm21w2p3dh8z57jcmj87kbi-protoc-gen-go-1.36.12",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/jvzfr7yn2pm21w2p3dh8z57jcmj87kbi-protoc-gen-go-1.36.12"
+        }
+      }
+    },
+    "sql-migrate@latest": {
+      "last_modified": "2026-12-15T06:00:05Z",
+      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#sql-migrate",
+      "source": "devbox-search",
+      "version": "1.8.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/mfwa0i9c922p39605hx789y6ks9q2yr1-sql-migrate-1.8.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/mfwa0i9c922p39605hx789y6ks9q2yr1-sql-migrate-1.8.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/mnssicz4b5m196qcwrrh8241ns8kbd8m-sql-migrate-1.8.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/mnssicz4b5m196qcwrrh8241ns8kbd8m-sql-migrate-1.8.1"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/1n99ha5rcgsl04ghdk2r4wx38f690khs-sql-migrate-1.8.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/1n99ha5rcgsl04ghdk2r4wx38f690khs-sql-migrate-1.8.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/zkl2ynr9i0rs6s7a9yskmn3xl16lgfw9-sql-migrate-1.8.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/zkl2ynr9i0rs6s7a9yskmn3xl16lgfw9-sql-migrate-1.8.1"
+        }
+      }
+    },
+    "sqlc@latest": {
+      "last_modified": "2026-12-15T06:00:05Z",
+      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#sqlc",
+      "source": "devbox-search",
+      "version": "1.31.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/nlz00d7shb84fsm0d1bdnp4whwx4vlir-sqlc-1.31.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/nlz00d7shb84fsm0d1bdnp4whwx4vlir-sqlc-1.31.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/rsfamiffnsblqjf6zcnc2q91hw0pgkmm-sqlc-1.31.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/rsfamiffnsblqjf6zcnc2q91hw0pgkmm-sqlc-1.31.1"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/x53nqffixcdkblr15g2rx7rmirmbkwlq-sqlc-1.31.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/x53nqffixcdkblr15g2rx7rmirmbkwlq-sqlc-1.31.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/x2zwa624phbj9wi8f8igj15zr85a67fs-sqlc-1.31.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/x2zwa624phbj9wi8f8igj15zr85a67fs-sqlc-1.31.1"
+        }
+      }
+    }
+  }
+}
