@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.22.0/.schema/devbox.schema.json",
+  "packages": [
+    "go@latest",
+    "buf@latest",
+    "protoc-gen-go@latest",
+    "protoc-gen-go-grpc@latest",
+    "govulncheck@latest",
+    "sqlc@latest",
+    "sql-migrate@latest",
+    "jdk21@latest",
+    "gradle@latest"
+  ],
+  "env": {
+    "CGO_ENABLED": "0"
+  },
+  "shell": {
+    "init_hook": [],
+    "scripts": {
+      "gen": [
+        "buf generate"
+      ],
+      "test": [
+        "go test ./..."
+      ],
+      "lint": [
+        "go vet ./...",
+        "govulncheck ./..."
+      ],
+      "build": [
+        "go build -o bin/ ./cmd/..."
+      ]
+    }
+  }
+}

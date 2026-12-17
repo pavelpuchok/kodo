@@ -193,9 +193,26 @@ Further adapters (e.g. Codex) are added without changes to `kodod` or clients.
 ```
 cmd/kodod/         daemon entry point
 cmd/kodo-agent/    host agent entry point
-internal/          Go packages shared by daemon and agent
 proto/             protobuf / gRPC definitions
+pb/                Go code generated from proto/
+auth/              authentication shared by daemon and agent
+daemon/            kodod packages
+agent/             kodo-agent packages
 client/            Compose Multiplatform project (Android + desktop)
+```
+
+Go packages live at the module root; the repository does not use `internal/`.
+
+## Development
+
+The toolchain is pinned with [devbox](https://www.jetify.com/devbox). Run every
+command through it:
+
+```
+devbox run build   # build kodod and kodo-agent into bin/
+devbox run test    # go test ./...
+devbox run lint    # go vet, govulncheck
+devbox run gen     # generate Go code from proto/ with buf
 ```
 
 ## Out of scope (for now)
