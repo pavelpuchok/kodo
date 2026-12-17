@@ -13,6 +13,7 @@ service ClientService {
   rpc ResumeSession(ResumeSessionRequest) returns (ResumeSessionResponse);
   rpc StopSession(StopSessionRequest) returns (StopSessionResponse);
   rpc ListNotifications(ListNotificationsRequest) returns (ListNotificationsResponse);
+  rpc MarkNotificationsRead(MarkNotificationsReadRequest) returns (MarkNotificationsReadResponse);
   rpc Attach(stream AttachRequest) returns (stream AttachResponse);
 }
 
@@ -22,11 +23,12 @@ message WatchResponse {
   oneof event {
     Snapshot snapshot = 1;
     Host host_updated = 2;
-    Project project_updated = 3;
-    ProjectRemoved project_removed = 4;
-    Task task_updated = 5;
-    Session session_updated = 6;
-    Notification notification = 7;
+    HostRemoved host_removed = 3;
+    Project project_updated = 4;
+    ProjectRemoved project_removed = 5;
+    Task task_updated = 6;
+    Session session_updated = 7;
+    Notification notification_updated = 8;
   }
 }
 
@@ -35,6 +37,10 @@ message Snapshot {
   repeated Project projects = 2;
   repeated Task tasks = 3;
   repeated Session sessions = 4;
+}
+
+message HostRemoved {
+  string host_name = 1;
 }
 
 message ProjectRemoved {
@@ -60,6 +66,7 @@ message Notification {
   string title = 6;
   string body = 7;
   google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp read_at = 9;
 }
 
 message CreateTaskRequest {
@@ -71,6 +78,7 @@ message CreateTaskRequest {
 
 message CreateTaskResponse {
   Task task = 1;
+  Session session = 2;
 }
 
 message MarkTaskDoneRequest {
@@ -83,6 +91,7 @@ message MarkTaskDoneResponse {
 
 message StartSessionRequest {
   string task_id = 1;
+  string prompt = 2;
 }
 
 message StartSessionResponse {
@@ -112,6 +121,12 @@ message ListNotificationsResponse {
   repeated Notification notifications = 1;
   string next_page_token = 2;
 }
+
+message MarkNotificationsReadRequest {
+  repeated string notification_ids = 1;
+}
+
+message MarkNotificationsReadResponse {}
 
 message AttachRequest {
   oneof frame {

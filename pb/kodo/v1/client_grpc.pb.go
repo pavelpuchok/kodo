@@ -19,14 +19,15 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ClientService_Watch_FullMethodName             = "/kodo.v1.ClientService/Watch"
-	ClientService_CreateTask_FullMethodName        = "/kodo.v1.ClientService/CreateTask"
-	ClientService_MarkTaskDone_FullMethodName      = "/kodo.v1.ClientService/MarkTaskDone"
-	ClientService_StartSession_FullMethodName      = "/kodo.v1.ClientService/StartSession"
-	ClientService_ResumeSession_FullMethodName     = "/kodo.v1.ClientService/ResumeSession"
-	ClientService_StopSession_FullMethodName       = "/kodo.v1.ClientService/StopSession"
-	ClientService_ListNotifications_FullMethodName = "/kodo.v1.ClientService/ListNotifications"
-	ClientService_Attach_FullMethodName            = "/kodo.v1.ClientService/Attach"
+	ClientService_Watch_FullMethodName                 = "/kodo.v1.ClientService/Watch"
+	ClientService_CreateTask_FullMethodName            = "/kodo.v1.ClientService/CreateTask"
+	ClientService_MarkTaskDone_FullMethodName          = "/kodo.v1.ClientService/MarkTaskDone"
+	ClientService_StartSession_FullMethodName          = "/kodo.v1.ClientService/StartSession"
+	ClientService_ResumeSession_FullMethodName         = "/kodo.v1.ClientService/ResumeSession"
+	ClientService_StopSession_FullMethodName           = "/kodo.v1.ClientService/StopSession"
+	ClientService_ListNotifications_FullMethodName     = "/kodo.v1.ClientService/ListNotifications"
+	ClientService_MarkNotificationsRead_FullMethodName = "/kodo.v1.ClientService/MarkNotificationsRead"
+	ClientService_Attach_FullMethodName                = "/kodo.v1.ClientService/Attach"
 )
 
 // ClientServiceClient is the client API for ClientService service.
@@ -40,6 +41,7 @@ type ClientServiceClient interface {
 	ResumeSession(ctx context.Context, in *ResumeSessionRequest, opts ...grpc.CallOption) (*ResumeSessionResponse, error)
 	StopSession(ctx context.Context, in *StopSessionRequest, opts ...grpc.CallOption) (*StopSessionResponse, error)
 	ListNotifications(ctx context.Context, in *ListNotificationsRequest, opts ...grpc.CallOption) (*ListNotificationsResponse, error)
+	MarkNotificationsRead(ctx context.Context, in *MarkNotificationsReadRequest, opts ...grpc.CallOption) (*MarkNotificationsReadResponse, error)
 	Attach(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AttachRequest, AttachResponse], error)
 }
 
@@ -130,6 +132,16 @@ func (c *clientServiceClient) ListNotifications(ctx context.Context, in *ListNot
 	return out, nil
 }
 
+func (c *clientServiceClient) MarkNotificationsRead(ctx context.Context, in *MarkNotificationsReadRequest, opts ...grpc.CallOption) (*MarkNotificationsReadResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MarkNotificationsReadResponse)
+	err := c.cc.Invoke(ctx, ClientService_MarkNotificationsRead_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *clientServiceClient) Attach(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AttachRequest, AttachResponse], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	stream, err := c.cc.NewStream(ctx, &ClientService_ServiceDesc.Streams[1], ClientService_Attach_FullMethodName, cOpts...)
@@ -154,6 +166,7 @@ type ClientServiceServer interface {
 	ResumeSession(context.Context, *ResumeSessionRequest) (*ResumeSessionResponse, error)
 	StopSession(context.Context, *StopSessionRequest) (*StopSessionResponse, error)
 	ListNotifications(context.Context, *ListNotificationsRequest) (*ListNotificationsResponse, error)
+	MarkNotificationsRead(context.Context, *MarkNotificationsReadRequest) (*MarkNotificationsReadResponse, error)
 	Attach(grpc.BidiStreamingServer[AttachRequest, AttachResponse]) error
 	mustEmbedUnimplementedClientServiceServer()
 }
@@ -185,6 +198,9 @@ func (UnimplementedClientServiceServer) StopSession(context.Context, *StopSessio
 }
 func (UnimplementedClientServiceServer) ListNotifications(context.Context, *ListNotificationsRequest) (*ListNotificationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListNotifications not implemented")
+}
+func (UnimplementedClientServiceServer) MarkNotificationsRead(context.Context, *MarkNotificationsReadRequest) (*MarkNotificationsReadResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method MarkNotificationsRead not implemented")
 }
 func (UnimplementedClientServiceServer) Attach(grpc.BidiStreamingServer[AttachRequest, AttachResponse]) error {
 	return status.Error(codes.Unimplemented, "method Attach not implemented")
@@ -329,6 +345,24 @@ func _ClientService_ListNotifications_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ClientService_MarkNotificationsRead_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MarkNotificationsReadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ClientServiceServer).MarkNotificationsRead(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ClientService_MarkNotificationsRead_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ClientServiceServer).MarkNotificationsRead(ctx, req.(*MarkNotificationsReadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ClientService_Attach_Handler(srv interface{}, stream grpc.ServerStream) error {
 	return srv.(ClientServiceServer).Attach(&grpc.GenericServerStream[AttachRequest, AttachResponse]{ServerStream: stream})
 }
@@ -366,6 +400,10 @@ var ClientService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListNotifications",
 			Handler:    _ClientService_ListNotifications_Handler,
+		},
+		{
+			MethodName: "MarkNotificationsRead",
+			Handler:    _ClientService_MarkNotificationsRead_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

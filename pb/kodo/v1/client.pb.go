@@ -122,11 +122,12 @@ type WatchResponse struct {
 	//
 	//	*WatchResponse_Snapshot
 	//	*WatchResponse_HostUpdated
+	//	*WatchResponse_HostRemoved
 	//	*WatchResponse_ProjectUpdated
 	//	*WatchResponse_ProjectRemoved
 	//	*WatchResponse_TaskUpdated
 	//	*WatchResponse_SessionUpdated
-	//	*WatchResponse_Notification
+	//	*WatchResponse_NotificationUpdated
 	Event         isWatchResponse_Event `protobuf_oneof:"event"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -187,6 +188,15 @@ func (x *WatchResponse) GetHostUpdated() *Host {
 	return nil
 }
 
+func (x *WatchResponse) GetHostRemoved() *HostRemoved {
+	if x != nil {
+		if x, ok := x.Event.(*WatchResponse_HostRemoved); ok {
+			return x.HostRemoved
+		}
+	}
+	return nil
+}
+
 func (x *WatchResponse) GetProjectUpdated() *Project {
 	if x != nil {
 		if x, ok := x.Event.(*WatchResponse_ProjectUpdated); ok {
@@ -223,10 +233,10 @@ func (x *WatchResponse) GetSessionUpdated() *Session {
 	return nil
 }
 
-func (x *WatchResponse) GetNotification() *Notification {
+func (x *WatchResponse) GetNotificationUpdated() *Notification {
 	if x != nil {
-		if x, ok := x.Event.(*WatchResponse_Notification); ok {
-			return x.Notification
+		if x, ok := x.Event.(*WatchResponse_NotificationUpdated); ok {
+			return x.NotificationUpdated
 		}
 	}
 	return nil
@@ -244,29 +254,35 @@ type WatchResponse_HostUpdated struct {
 	HostUpdated *Host `protobuf:"bytes,2,opt,name=host_updated,json=hostUpdated,proto3,oneof"`
 }
 
+type WatchResponse_HostRemoved struct {
+	HostRemoved *HostRemoved `protobuf:"bytes,3,opt,name=host_removed,json=hostRemoved,proto3,oneof"`
+}
+
 type WatchResponse_ProjectUpdated struct {
-	ProjectUpdated *Project `protobuf:"bytes,3,opt,name=project_updated,json=projectUpdated,proto3,oneof"`
+	ProjectUpdated *Project `protobuf:"bytes,4,opt,name=project_updated,json=projectUpdated,proto3,oneof"`
 }
 
 type WatchResponse_ProjectRemoved struct {
-	ProjectRemoved *ProjectRemoved `protobuf:"bytes,4,opt,name=project_removed,json=projectRemoved,proto3,oneof"`
+	ProjectRemoved *ProjectRemoved `protobuf:"bytes,5,opt,name=project_removed,json=projectRemoved,proto3,oneof"`
 }
 
 type WatchResponse_TaskUpdated struct {
-	TaskUpdated *Task `protobuf:"bytes,5,opt,name=task_updated,json=taskUpdated,proto3,oneof"`
+	TaskUpdated *Task `protobuf:"bytes,6,opt,name=task_updated,json=taskUpdated,proto3,oneof"`
 }
 
 type WatchResponse_SessionUpdated struct {
-	SessionUpdated *Session `protobuf:"bytes,6,opt,name=session_updated,json=sessionUpdated,proto3,oneof"`
+	SessionUpdated *Session `protobuf:"bytes,7,opt,name=session_updated,json=sessionUpdated,proto3,oneof"`
 }
 
-type WatchResponse_Notification struct {
-	Notification *Notification `protobuf:"bytes,7,opt,name=notification,proto3,oneof"`
+type WatchResponse_NotificationUpdated struct {
+	NotificationUpdated *Notification `protobuf:"bytes,8,opt,name=notification_updated,json=notificationUpdated,proto3,oneof"`
 }
 
 func (*WatchResponse_Snapshot) isWatchResponse_Event() {}
 
 func (*WatchResponse_HostUpdated) isWatchResponse_Event() {}
+
+func (*WatchResponse_HostRemoved) isWatchResponse_Event() {}
 
 func (*WatchResponse_ProjectUpdated) isWatchResponse_Event() {}
 
@@ -276,7 +292,7 @@ func (*WatchResponse_TaskUpdated) isWatchResponse_Event() {}
 
 func (*WatchResponse_SessionUpdated) isWatchResponse_Event() {}
 
-func (*WatchResponse_Notification) isWatchResponse_Event() {}
+func (*WatchResponse_NotificationUpdated) isWatchResponse_Event() {}
 
 type Snapshot struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -346,6 +362,50 @@ func (x *Snapshot) GetSessions() []*Session {
 	return nil
 }
 
+type HostRemoved struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	HostName      string                 `protobuf:"bytes,1,opt,name=host_name,json=hostName,proto3" json:"host_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HostRemoved) Reset() {
+	*x = HostRemoved{}
+	mi := &file_kodo_v1_client_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HostRemoved) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HostRemoved) ProtoMessage() {}
+
+func (x *HostRemoved) ProtoReflect() protoreflect.Message {
+	mi := &file_kodo_v1_client_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HostRemoved.ProtoReflect.Descriptor instead.
+func (*HostRemoved) Descriptor() ([]byte, []int) {
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *HostRemoved) GetHostName() string {
+	if x != nil {
+		return x.HostName
+	}
+	return ""
+}
+
 type ProjectRemoved struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	HostName      string                 `protobuf:"bytes,1,opt,name=host_name,json=hostName,proto3" json:"host_name,omitempty"`
@@ -356,7 +416,7 @@ type ProjectRemoved struct {
 
 func (x *ProjectRemoved) Reset() {
 	*x = ProjectRemoved{}
-	mi := &file_kodo_v1_client_proto_msgTypes[3]
+	mi := &file_kodo_v1_client_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -368,7 +428,7 @@ func (x *ProjectRemoved) String() string {
 func (*ProjectRemoved) ProtoMessage() {}
 
 func (x *ProjectRemoved) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[3]
+	mi := &file_kodo_v1_client_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -381,7 +441,7 @@ func (x *ProjectRemoved) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectRemoved.ProtoReflect.Descriptor instead.
 func (*ProjectRemoved) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{3}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ProjectRemoved) GetHostName() string {
@@ -408,13 +468,14 @@ type Notification struct {
 	Title         string                 `protobuf:"bytes,6,opt,name=title,proto3" json:"title,omitempty"`
 	Body          string                 `protobuf:"bytes,7,opt,name=body,proto3" json:"body,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	ReadAt        *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=read_at,json=readAt,proto3" json:"read_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Notification) Reset() {
 	*x = Notification{}
-	mi := &file_kodo_v1_client_proto_msgTypes[4]
+	mi := &file_kodo_v1_client_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -426,7 +487,7 @@ func (x *Notification) String() string {
 func (*Notification) ProtoMessage() {}
 
 func (x *Notification) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[4]
+	mi := &file_kodo_v1_client_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -439,7 +500,7 @@ func (x *Notification) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Notification.ProtoReflect.Descriptor instead.
 func (*Notification) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{4}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Notification) GetId() string {
@@ -498,6 +559,13 @@ func (x *Notification) GetCreatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Notification) GetReadAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ReadAt
+	}
+	return nil
+}
+
 type CreateTaskRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	HostName      string                 `protobuf:"bytes,1,opt,name=host_name,json=hostName,proto3" json:"host_name,omitempty"`
@@ -510,7 +578,7 @@ type CreateTaskRequest struct {
 
 func (x *CreateTaskRequest) Reset() {
 	*x = CreateTaskRequest{}
-	mi := &file_kodo_v1_client_proto_msgTypes[5]
+	mi := &file_kodo_v1_client_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -522,7 +590,7 @@ func (x *CreateTaskRequest) String() string {
 func (*CreateTaskRequest) ProtoMessage() {}
 
 func (x *CreateTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[5]
+	mi := &file_kodo_v1_client_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -535,7 +603,7 @@ func (x *CreateTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTaskRequest.ProtoReflect.Descriptor instead.
 func (*CreateTaskRequest) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{5}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreateTaskRequest) GetHostName() string {
@@ -569,13 +637,14 @@ func (x *CreateTaskRequest) GetPrompt() string {
 type CreateTaskResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Task          *Task                  `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
+	Session       *Session               `protobuf:"bytes,2,opt,name=session,proto3" json:"session,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateTaskResponse) Reset() {
 	*x = CreateTaskResponse{}
-	mi := &file_kodo_v1_client_proto_msgTypes[6]
+	mi := &file_kodo_v1_client_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -587,7 +656,7 @@ func (x *CreateTaskResponse) String() string {
 func (*CreateTaskResponse) ProtoMessage() {}
 
 func (x *CreateTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[6]
+	mi := &file_kodo_v1_client_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -600,12 +669,19 @@ func (x *CreateTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTaskResponse.ProtoReflect.Descriptor instead.
 func (*CreateTaskResponse) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{6}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *CreateTaskResponse) GetTask() *Task {
 	if x != nil {
 		return x.Task
+	}
+	return nil
+}
+
+func (x *CreateTaskResponse) GetSession() *Session {
+	if x != nil {
+		return x.Session
 	}
 	return nil
 }
@@ -619,7 +695,7 @@ type MarkTaskDoneRequest struct {
 
 func (x *MarkTaskDoneRequest) Reset() {
 	*x = MarkTaskDoneRequest{}
-	mi := &file_kodo_v1_client_proto_msgTypes[7]
+	mi := &file_kodo_v1_client_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -631,7 +707,7 @@ func (x *MarkTaskDoneRequest) String() string {
 func (*MarkTaskDoneRequest) ProtoMessage() {}
 
 func (x *MarkTaskDoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[7]
+	mi := &file_kodo_v1_client_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -644,7 +720,7 @@ func (x *MarkTaskDoneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkTaskDoneRequest.ProtoReflect.Descriptor instead.
 func (*MarkTaskDoneRequest) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{7}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *MarkTaskDoneRequest) GetTaskId() string {
@@ -663,7 +739,7 @@ type MarkTaskDoneResponse struct {
 
 func (x *MarkTaskDoneResponse) Reset() {
 	*x = MarkTaskDoneResponse{}
-	mi := &file_kodo_v1_client_proto_msgTypes[8]
+	mi := &file_kodo_v1_client_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -675,7 +751,7 @@ func (x *MarkTaskDoneResponse) String() string {
 func (*MarkTaskDoneResponse) ProtoMessage() {}
 
 func (x *MarkTaskDoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[8]
+	mi := &file_kodo_v1_client_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -688,7 +764,7 @@ func (x *MarkTaskDoneResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkTaskDoneResponse.ProtoReflect.Descriptor instead.
 func (*MarkTaskDoneResponse) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{8}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *MarkTaskDoneResponse) GetTask() *Task {
@@ -701,13 +777,14 @@ func (x *MarkTaskDoneResponse) GetTask() *Task {
 type StartSessionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TaskId        string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	Prompt        string                 `protobuf:"bytes,2,opt,name=prompt,proto3" json:"prompt,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *StartSessionRequest) Reset() {
 	*x = StartSessionRequest{}
-	mi := &file_kodo_v1_client_proto_msgTypes[9]
+	mi := &file_kodo_v1_client_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -719,7 +796,7 @@ func (x *StartSessionRequest) String() string {
 func (*StartSessionRequest) ProtoMessage() {}
 
 func (x *StartSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[9]
+	mi := &file_kodo_v1_client_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -732,12 +809,19 @@ func (x *StartSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartSessionRequest.ProtoReflect.Descriptor instead.
 func (*StartSessionRequest) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{9}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *StartSessionRequest) GetTaskId() string {
 	if x != nil {
 		return x.TaskId
+	}
+	return ""
+}
+
+func (x *StartSessionRequest) GetPrompt() string {
+	if x != nil {
+		return x.Prompt
 	}
 	return ""
 }
@@ -751,7 +835,7 @@ type StartSessionResponse struct {
 
 func (x *StartSessionResponse) Reset() {
 	*x = StartSessionResponse{}
-	mi := &file_kodo_v1_client_proto_msgTypes[10]
+	mi := &file_kodo_v1_client_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -763,7 +847,7 @@ func (x *StartSessionResponse) String() string {
 func (*StartSessionResponse) ProtoMessage() {}
 
 func (x *StartSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[10]
+	mi := &file_kodo_v1_client_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -776,7 +860,7 @@ func (x *StartSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartSessionResponse.ProtoReflect.Descriptor instead.
 func (*StartSessionResponse) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{10}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *StartSessionResponse) GetSession() *Session {
@@ -795,7 +879,7 @@ type ResumeSessionRequest struct {
 
 func (x *ResumeSessionRequest) Reset() {
 	*x = ResumeSessionRequest{}
-	mi := &file_kodo_v1_client_proto_msgTypes[11]
+	mi := &file_kodo_v1_client_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -807,7 +891,7 @@ func (x *ResumeSessionRequest) String() string {
 func (*ResumeSessionRequest) ProtoMessage() {}
 
 func (x *ResumeSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[11]
+	mi := &file_kodo_v1_client_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -820,7 +904,7 @@ func (x *ResumeSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeSessionRequest.ProtoReflect.Descriptor instead.
 func (*ResumeSessionRequest) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{11}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ResumeSessionRequest) GetSessionId() string {
@@ -839,7 +923,7 @@ type ResumeSessionResponse struct {
 
 func (x *ResumeSessionResponse) Reset() {
 	*x = ResumeSessionResponse{}
-	mi := &file_kodo_v1_client_proto_msgTypes[12]
+	mi := &file_kodo_v1_client_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -851,7 +935,7 @@ func (x *ResumeSessionResponse) String() string {
 func (*ResumeSessionResponse) ProtoMessage() {}
 
 func (x *ResumeSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[12]
+	mi := &file_kodo_v1_client_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -864,7 +948,7 @@ func (x *ResumeSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeSessionResponse.ProtoReflect.Descriptor instead.
 func (*ResumeSessionResponse) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{12}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ResumeSessionResponse) GetSession() *Session {
@@ -883,7 +967,7 @@ type StopSessionRequest struct {
 
 func (x *StopSessionRequest) Reset() {
 	*x = StopSessionRequest{}
-	mi := &file_kodo_v1_client_proto_msgTypes[13]
+	mi := &file_kodo_v1_client_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -895,7 +979,7 @@ func (x *StopSessionRequest) String() string {
 func (*StopSessionRequest) ProtoMessage() {}
 
 func (x *StopSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[13]
+	mi := &file_kodo_v1_client_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -908,7 +992,7 @@ func (x *StopSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopSessionRequest.ProtoReflect.Descriptor instead.
 func (*StopSessionRequest) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{13}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *StopSessionRequest) GetSessionId() string {
@@ -926,7 +1010,7 @@ type StopSessionResponse struct {
 
 func (x *StopSessionResponse) Reset() {
 	*x = StopSessionResponse{}
-	mi := &file_kodo_v1_client_proto_msgTypes[14]
+	mi := &file_kodo_v1_client_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -938,7 +1022,7 @@ func (x *StopSessionResponse) String() string {
 func (*StopSessionResponse) ProtoMessage() {}
 
 func (x *StopSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[14]
+	mi := &file_kodo_v1_client_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -951,7 +1035,7 @@ func (x *StopSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopSessionResponse.ProtoReflect.Descriptor instead.
 func (*StopSessionResponse) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{14}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{15}
 }
 
 type ListNotificationsRequest struct {
@@ -964,7 +1048,7 @@ type ListNotificationsRequest struct {
 
 func (x *ListNotificationsRequest) Reset() {
 	*x = ListNotificationsRequest{}
-	mi := &file_kodo_v1_client_proto_msgTypes[15]
+	mi := &file_kodo_v1_client_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -976,7 +1060,7 @@ func (x *ListNotificationsRequest) String() string {
 func (*ListNotificationsRequest) ProtoMessage() {}
 
 func (x *ListNotificationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[15]
+	mi := &file_kodo_v1_client_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -989,7 +1073,7 @@ func (x *ListNotificationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNotificationsRequest.ProtoReflect.Descriptor instead.
 func (*ListNotificationsRequest) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{15}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListNotificationsRequest) GetPageSize() int32 {
@@ -1016,7 +1100,7 @@ type ListNotificationsResponse struct {
 
 func (x *ListNotificationsResponse) Reset() {
 	*x = ListNotificationsResponse{}
-	mi := &file_kodo_v1_client_proto_msgTypes[16]
+	mi := &file_kodo_v1_client_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1028,7 +1112,7 @@ func (x *ListNotificationsResponse) String() string {
 func (*ListNotificationsResponse) ProtoMessage() {}
 
 func (x *ListNotificationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[16]
+	mi := &file_kodo_v1_client_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1041,7 +1125,7 @@ func (x *ListNotificationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNotificationsResponse.ProtoReflect.Descriptor instead.
 func (*ListNotificationsResponse) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{16}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ListNotificationsResponse) GetNotifications() []*Notification {
@@ -1058,6 +1142,86 @@ func (x *ListNotificationsResponse) GetNextPageToken() string {
 	return ""
 }
 
+type MarkNotificationsReadRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	NotificationIds []string               `protobuf:"bytes,1,rep,name=notification_ids,json=notificationIds,proto3" json:"notification_ids,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *MarkNotificationsReadRequest) Reset() {
+	*x = MarkNotificationsReadRequest{}
+	mi := &file_kodo_v1_client_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MarkNotificationsReadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MarkNotificationsReadRequest) ProtoMessage() {}
+
+func (x *MarkNotificationsReadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_kodo_v1_client_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MarkNotificationsReadRequest.ProtoReflect.Descriptor instead.
+func (*MarkNotificationsReadRequest) Descriptor() ([]byte, []int) {
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *MarkNotificationsReadRequest) GetNotificationIds() []string {
+	if x != nil {
+		return x.NotificationIds
+	}
+	return nil
+}
+
+type MarkNotificationsReadResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MarkNotificationsReadResponse) Reset() {
+	*x = MarkNotificationsReadResponse{}
+	mi := &file_kodo_v1_client_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MarkNotificationsReadResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MarkNotificationsReadResponse) ProtoMessage() {}
+
+func (x *MarkNotificationsReadResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_kodo_v1_client_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MarkNotificationsReadResponse.ProtoReflect.Descriptor instead.
+func (*MarkNotificationsReadResponse) Descriptor() ([]byte, []int) {
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{19}
+}
+
 type AttachRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Frame:
@@ -1072,7 +1236,7 @@ type AttachRequest struct {
 
 func (x *AttachRequest) Reset() {
 	*x = AttachRequest{}
-	mi := &file_kodo_v1_client_proto_msgTypes[17]
+	mi := &file_kodo_v1_client_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1084,7 +1248,7 @@ func (x *AttachRequest) String() string {
 func (*AttachRequest) ProtoMessage() {}
 
 func (x *AttachRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[17]
+	mi := &file_kodo_v1_client_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1097,7 +1261,7 @@ func (x *AttachRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttachRequest.ProtoReflect.Descriptor instead.
 func (*AttachRequest) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{17}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *AttachRequest) GetFrame() isAttachRequest_Frame {
@@ -1166,7 +1330,7 @@ type AttachStart struct {
 
 func (x *AttachStart) Reset() {
 	*x = AttachStart{}
-	mi := &file_kodo_v1_client_proto_msgTypes[18]
+	mi := &file_kodo_v1_client_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1178,7 +1342,7 @@ func (x *AttachStart) String() string {
 func (*AttachStart) ProtoMessage() {}
 
 func (x *AttachStart) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[18]
+	mi := &file_kodo_v1_client_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1191,7 +1355,7 @@ func (x *AttachStart) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttachStart.ProtoReflect.Descriptor instead.
 func (*AttachStart) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{18}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AttachStart) GetSessionId() string {
@@ -1221,7 +1385,7 @@ type AttachResponse struct {
 
 func (x *AttachResponse) Reset() {
 	*x = AttachResponse{}
-	mi := &file_kodo_v1_client_proto_msgTypes[19]
+	mi := &file_kodo_v1_client_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1233,7 +1397,7 @@ func (x *AttachResponse) String() string {
 func (*AttachResponse) ProtoMessage() {}
 
 func (x *AttachResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_kodo_v1_client_proto_msgTypes[19]
+	mi := &file_kodo_v1_client_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1246,7 +1410,7 @@ func (x *AttachResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttachResponse.ProtoReflect.Descriptor instead.
 func (*AttachResponse) Descriptor() ([]byte, []int) {
-	return file_kodo_v1_client_proto_rawDescGZIP(), []int{19}
+	return file_kodo_v1_client_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AttachResponse) GetFrame() isAttachResponse_Frame {
@@ -1295,25 +1459,28 @@ var File_kodo_v1_client_proto protoreflect.FileDescriptor
 const file_kodo_v1_client_proto_rawDesc = "" +
 	"\n" +
 	"\x14kodo/v1/client.proto\x12\akodo.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x14kodo/v1/common.proto\"\x0e\n" +
-	"\fWatchRequest\"\xac\x03\n" +
+	"\fWatchRequest\"\xf6\x03\n" +
 	"\rWatchResponse\x12/\n" +
 	"\bsnapshot\x18\x01 \x01(\v2\x11.kodo.v1.SnapshotH\x00R\bsnapshot\x122\n" +
-	"\fhost_updated\x18\x02 \x01(\v2\r.kodo.v1.HostH\x00R\vhostUpdated\x12;\n" +
-	"\x0fproject_updated\x18\x03 \x01(\v2\x10.kodo.v1.ProjectH\x00R\x0eprojectUpdated\x12B\n" +
-	"\x0fproject_removed\x18\x04 \x01(\v2\x17.kodo.v1.ProjectRemovedH\x00R\x0eprojectRemoved\x122\n" +
-	"\ftask_updated\x18\x05 \x01(\v2\r.kodo.v1.TaskH\x00R\vtaskUpdated\x12;\n" +
-	"\x0fsession_updated\x18\x06 \x01(\v2\x10.kodo.v1.SessionH\x00R\x0esessionUpdated\x12;\n" +
-	"\fnotification\x18\a \x01(\v2\x15.kodo.v1.NotificationH\x00R\fnotificationB\a\n" +
+	"\fhost_updated\x18\x02 \x01(\v2\r.kodo.v1.HostH\x00R\vhostUpdated\x129\n" +
+	"\fhost_removed\x18\x03 \x01(\v2\x14.kodo.v1.HostRemovedH\x00R\vhostRemoved\x12;\n" +
+	"\x0fproject_updated\x18\x04 \x01(\v2\x10.kodo.v1.ProjectH\x00R\x0eprojectUpdated\x12B\n" +
+	"\x0fproject_removed\x18\x05 \x01(\v2\x17.kodo.v1.ProjectRemovedH\x00R\x0eprojectRemoved\x122\n" +
+	"\ftask_updated\x18\x06 \x01(\v2\r.kodo.v1.TaskH\x00R\vtaskUpdated\x12;\n" +
+	"\x0fsession_updated\x18\a \x01(\v2\x10.kodo.v1.SessionH\x00R\x0esessionUpdated\x12J\n" +
+	"\x14notification_updated\x18\b \x01(\v2\x15.kodo.v1.NotificationH\x00R\x13notificationUpdatedB\a\n" +
 	"\x05event\"\xb0\x01\n" +
 	"\bSnapshot\x12#\n" +
 	"\x05hosts\x18\x01 \x03(\v2\r.kodo.v1.HostR\x05hosts\x12,\n" +
 	"\bprojects\x18\x02 \x03(\v2\x10.kodo.v1.ProjectR\bprojects\x12#\n" +
 	"\x05tasks\x18\x03 \x03(\v2\r.kodo.v1.TaskR\x05tasks\x12,\n" +
-	"\bsessions\x18\x04 \x03(\v2\x10.kodo.v1.SessionR\bsessions\"L\n" +
+	"\bsessions\x18\x04 \x03(\v2\x10.kodo.v1.SessionR\bsessions\"*\n" +
+	"\vHostRemoved\x12\x1b\n" +
+	"\thost_name\x18\x01 \x01(\tR\bhostName\"L\n" +
 	"\x0eProjectRemoved\x12\x1b\n" +
 	"\thost_name\x18\x01 \x01(\tR\bhostName\x12\x1d\n" +
 	"\n" +
-	"project_id\x18\x02 \x01(\tR\tprojectId\"\x87\x02\n" +
+	"project_id\x18\x02 \x01(\tR\tprojectId\"\xbc\x02\n" +
 	"\fNotification\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
 	"\x04kind\x18\x02 \x01(\x0e2\x19.kodo.v1.NotificationKindR\x04kind\x12\x1b\n" +
@@ -1324,21 +1491,24 @@ const file_kodo_v1_client_proto_rawDesc = "" +
 	"\x05title\x18\x06 \x01(\tR\x05title\x12\x12\n" +
 	"\x04body\x18\a \x01(\tR\x04body\x129\n" +
 	"\n" +
-	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"}\n" +
+	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x123\n" +
+	"\aread_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x06readAt\"}\n" +
 	"\x11CreateTaskRequest\x12\x1b\n" +
 	"\thost_name\x18\x01 \x01(\tR\bhostName\x12\x1d\n" +
 	"\n" +
 	"project_id\x18\x02 \x01(\tR\tprojectId\x12\x14\n" +
 	"\x05title\x18\x03 \x01(\tR\x05title\x12\x16\n" +
-	"\x06prompt\x18\x04 \x01(\tR\x06prompt\"7\n" +
+	"\x06prompt\x18\x04 \x01(\tR\x06prompt\"c\n" +
 	"\x12CreateTaskResponse\x12!\n" +
-	"\x04task\x18\x01 \x01(\v2\r.kodo.v1.TaskR\x04task\".\n" +
+	"\x04task\x18\x01 \x01(\v2\r.kodo.v1.TaskR\x04task\x12*\n" +
+	"\asession\x18\x02 \x01(\v2\x10.kodo.v1.SessionR\asession\".\n" +
 	"\x13MarkTaskDoneRequest\x12\x17\n" +
 	"\atask_id\x18\x01 \x01(\tR\x06taskId\"9\n" +
 	"\x14MarkTaskDoneResponse\x12!\n" +
-	"\x04task\x18\x01 \x01(\v2\r.kodo.v1.TaskR\x04task\".\n" +
+	"\x04task\x18\x01 \x01(\v2\r.kodo.v1.TaskR\x04task\"F\n" +
 	"\x13StartSessionRequest\x12\x17\n" +
-	"\atask_id\x18\x01 \x01(\tR\x06taskId\"B\n" +
+	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12\x16\n" +
+	"\x06prompt\x18\x02 \x01(\tR\x06prompt\"B\n" +
 	"\x14StartSessionResponse\x12*\n" +
 	"\asession\x18\x01 \x01(\v2\x10.kodo.v1.SessionR\asession\"5\n" +
 	"\x14ResumeSessionRequest\x12\x1d\n" +
@@ -1356,7 +1526,10 @@ const file_kodo_v1_client_proto_rawDesc = "" +
 	"page_token\x18\x02 \x01(\tR\tpageToken\"\x80\x01\n" +
 	"\x19ListNotificationsResponse\x12;\n" +
 	"\rnotifications\x18\x01 \x03(\v2\x15.kodo.v1.NotificationR\rnotifications\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x8f\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"I\n" +
+	"\x1cMarkNotificationsReadRequest\x12)\n" +
+	"\x10notification_ids\x18\x01 \x03(\tR\x0fnotificationIds\"\x1f\n" +
+	"\x1dMarkNotificationsReadResponse\"\x8f\x01\n" +
 	"\rAttachRequest\x12,\n" +
 	"\x05start\x18\x01 \x01(\v2\x14.kodo.v1.AttachStartH\x00R\x05start\x12\x16\n" +
 	"\x05input\x18\x02 \x01(\fH\x00R\x05input\x12/\n" +
@@ -1376,7 +1549,7 @@ const file_kodo_v1_client_proto_rawDesc = "" +
 	"\x1fNOTIFICATION_KIND_TURN_FINISHED\x10\x02\x12$\n" +
 	" NOTIFICATION_KIND_SESSION_EXITED\x10\x03\x12$\n" +
 	" NOTIFICATION_KIND_SESSION_FAILED\x10\x04\x12\"\n" +
-	"\x1eNOTIFICATION_KIND_HOST_OFFLINE\x10\x052\xdf\x04\n" +
+	"\x1eNOTIFICATION_KIND_HOST_OFFLINE\x10\x052\xc7\x05\n" +
 	"\rClientService\x128\n" +
 	"\x05Watch\x12\x15.kodo.v1.WatchRequest\x1a\x16.kodo.v1.WatchResponse0\x01\x12E\n" +
 	"\n" +
@@ -1385,7 +1558,8 @@ const file_kodo_v1_client_proto_rawDesc = "" +
 	"\fStartSession\x12\x1c.kodo.v1.StartSessionRequest\x1a\x1d.kodo.v1.StartSessionResponse\x12N\n" +
 	"\rResumeSession\x12\x1d.kodo.v1.ResumeSessionRequest\x1a\x1e.kodo.v1.ResumeSessionResponse\x12H\n" +
 	"\vStopSession\x12\x1b.kodo.v1.StopSessionRequest\x1a\x1c.kodo.v1.StopSessionResponse\x12Z\n" +
-	"\x11ListNotifications\x12!.kodo.v1.ListNotificationsRequest\x1a\".kodo.v1.ListNotificationsResponse\x12=\n" +
+	"\x11ListNotifications\x12!.kodo.v1.ListNotificationsRequest\x1a\".kodo.v1.ListNotificationsResponse\x12f\n" +
+	"\x15MarkNotificationsRead\x12%.kodo.v1.MarkNotificationsReadRequest\x1a&.kodo.v1.MarkNotificationsReadResponse\x12=\n" +
 	"\x06Attach\x12\x16.kodo.v1.AttachRequest\x1a\x17.kodo.v1.AttachResponse(\x010\x01B\x86\x01\n" +
 	"\vcom.kodo.v1B\vClientProtoP\x01Z-github.com/pavelpuchok/kodo/pb/kodo/v1;kodov1\xa2\x02\x03KXX\xaa\x02\aKodo.V1\xca\x02\aKodo\\V1\xe2\x02\x13Kodo\\V1\\GPBMetadata\xea\x02\bKodo::V1b\x06proto3"
 
@@ -1402,81 +1576,89 @@ func file_kodo_v1_client_proto_rawDescGZIP() []byte {
 }
 
 var file_kodo_v1_client_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_kodo_v1_client_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
+var file_kodo_v1_client_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_kodo_v1_client_proto_goTypes = []any{
-	(NotificationKind)(0),             // 0: kodo.v1.NotificationKind
-	(*WatchRequest)(nil),              // 1: kodo.v1.WatchRequest
-	(*WatchResponse)(nil),             // 2: kodo.v1.WatchResponse
-	(*Snapshot)(nil),                  // 3: kodo.v1.Snapshot
-	(*ProjectRemoved)(nil),            // 4: kodo.v1.ProjectRemoved
-	(*Notification)(nil),              // 5: kodo.v1.Notification
-	(*CreateTaskRequest)(nil),         // 6: kodo.v1.CreateTaskRequest
-	(*CreateTaskResponse)(nil),        // 7: kodo.v1.CreateTaskResponse
-	(*MarkTaskDoneRequest)(nil),       // 8: kodo.v1.MarkTaskDoneRequest
-	(*MarkTaskDoneResponse)(nil),      // 9: kodo.v1.MarkTaskDoneResponse
-	(*StartSessionRequest)(nil),       // 10: kodo.v1.StartSessionRequest
-	(*StartSessionResponse)(nil),      // 11: kodo.v1.StartSessionResponse
-	(*ResumeSessionRequest)(nil),      // 12: kodo.v1.ResumeSessionRequest
-	(*ResumeSessionResponse)(nil),     // 13: kodo.v1.ResumeSessionResponse
-	(*StopSessionRequest)(nil),        // 14: kodo.v1.StopSessionRequest
-	(*StopSessionResponse)(nil),       // 15: kodo.v1.StopSessionResponse
-	(*ListNotificationsRequest)(nil),  // 16: kodo.v1.ListNotificationsRequest
-	(*ListNotificationsResponse)(nil), // 17: kodo.v1.ListNotificationsResponse
-	(*AttachRequest)(nil),             // 18: kodo.v1.AttachRequest
-	(*AttachStart)(nil),               // 19: kodo.v1.AttachStart
-	(*AttachResponse)(nil),            // 20: kodo.v1.AttachResponse
-	(*Host)(nil),                      // 21: kodo.v1.Host
-	(*Project)(nil),                   // 22: kodo.v1.Project
-	(*Task)(nil),                      // 23: kodo.v1.Task
-	(*Session)(nil),                   // 24: kodo.v1.Session
-	(*timestamppb.Timestamp)(nil),     // 25: google.protobuf.Timestamp
-	(*TerminalSize)(nil),              // 26: kodo.v1.TerminalSize
-	(*TerminalClosed)(nil),            // 27: kodo.v1.TerminalClosed
+	(NotificationKind)(0),                 // 0: kodo.v1.NotificationKind
+	(*WatchRequest)(nil),                  // 1: kodo.v1.WatchRequest
+	(*WatchResponse)(nil),                 // 2: kodo.v1.WatchResponse
+	(*Snapshot)(nil),                      // 3: kodo.v1.Snapshot
+	(*HostRemoved)(nil),                   // 4: kodo.v1.HostRemoved
+	(*ProjectRemoved)(nil),                // 5: kodo.v1.ProjectRemoved
+	(*Notification)(nil),                  // 6: kodo.v1.Notification
+	(*CreateTaskRequest)(nil),             // 7: kodo.v1.CreateTaskRequest
+	(*CreateTaskResponse)(nil),            // 8: kodo.v1.CreateTaskResponse
+	(*MarkTaskDoneRequest)(nil),           // 9: kodo.v1.MarkTaskDoneRequest
+	(*MarkTaskDoneResponse)(nil),          // 10: kodo.v1.MarkTaskDoneResponse
+	(*StartSessionRequest)(nil),           // 11: kodo.v1.StartSessionRequest
+	(*StartSessionResponse)(nil),          // 12: kodo.v1.StartSessionResponse
+	(*ResumeSessionRequest)(nil),          // 13: kodo.v1.ResumeSessionRequest
+	(*ResumeSessionResponse)(nil),         // 14: kodo.v1.ResumeSessionResponse
+	(*StopSessionRequest)(nil),            // 15: kodo.v1.StopSessionRequest
+	(*StopSessionResponse)(nil),           // 16: kodo.v1.StopSessionResponse
+	(*ListNotificationsRequest)(nil),      // 17: kodo.v1.ListNotificationsRequest
+	(*ListNotificationsResponse)(nil),     // 18: kodo.v1.ListNotificationsResponse
+	(*MarkNotificationsReadRequest)(nil),  // 19: kodo.v1.MarkNotificationsReadRequest
+	(*MarkNotificationsReadResponse)(nil), // 20: kodo.v1.MarkNotificationsReadResponse
+	(*AttachRequest)(nil),                 // 21: kodo.v1.AttachRequest
+	(*AttachStart)(nil),                   // 22: kodo.v1.AttachStart
+	(*AttachResponse)(nil),                // 23: kodo.v1.AttachResponse
+	(*Host)(nil),                          // 24: kodo.v1.Host
+	(*Project)(nil),                       // 25: kodo.v1.Project
+	(*Task)(nil),                          // 26: kodo.v1.Task
+	(*Session)(nil),                       // 27: kodo.v1.Session
+	(*timestamppb.Timestamp)(nil),         // 28: google.protobuf.Timestamp
+	(*TerminalSize)(nil),                  // 29: kodo.v1.TerminalSize
+	(*TerminalClosed)(nil),                // 30: kodo.v1.TerminalClosed
 }
 var file_kodo_v1_client_proto_depIdxs = []int32{
 	3,  // 0: kodo.v1.WatchResponse.snapshot:type_name -> kodo.v1.Snapshot
-	21, // 1: kodo.v1.WatchResponse.host_updated:type_name -> kodo.v1.Host
-	22, // 2: kodo.v1.WatchResponse.project_updated:type_name -> kodo.v1.Project
-	4,  // 3: kodo.v1.WatchResponse.project_removed:type_name -> kodo.v1.ProjectRemoved
-	23, // 4: kodo.v1.WatchResponse.task_updated:type_name -> kodo.v1.Task
-	24, // 5: kodo.v1.WatchResponse.session_updated:type_name -> kodo.v1.Session
-	5,  // 6: kodo.v1.WatchResponse.notification:type_name -> kodo.v1.Notification
-	21, // 7: kodo.v1.Snapshot.hosts:type_name -> kodo.v1.Host
-	22, // 8: kodo.v1.Snapshot.projects:type_name -> kodo.v1.Project
-	23, // 9: kodo.v1.Snapshot.tasks:type_name -> kodo.v1.Task
-	24, // 10: kodo.v1.Snapshot.sessions:type_name -> kodo.v1.Session
-	0,  // 11: kodo.v1.Notification.kind:type_name -> kodo.v1.NotificationKind
-	25, // 12: kodo.v1.Notification.created_at:type_name -> google.protobuf.Timestamp
-	23, // 13: kodo.v1.CreateTaskResponse.task:type_name -> kodo.v1.Task
-	23, // 14: kodo.v1.MarkTaskDoneResponse.task:type_name -> kodo.v1.Task
-	24, // 15: kodo.v1.StartSessionResponse.session:type_name -> kodo.v1.Session
-	24, // 16: kodo.v1.ResumeSessionResponse.session:type_name -> kodo.v1.Session
-	5,  // 17: kodo.v1.ListNotificationsResponse.notifications:type_name -> kodo.v1.Notification
-	19, // 18: kodo.v1.AttachRequest.start:type_name -> kodo.v1.AttachStart
-	26, // 19: kodo.v1.AttachRequest.resize:type_name -> kodo.v1.TerminalSize
-	26, // 20: kodo.v1.AttachStart.size:type_name -> kodo.v1.TerminalSize
-	27, // 21: kodo.v1.AttachResponse.closed:type_name -> kodo.v1.TerminalClosed
-	1,  // 22: kodo.v1.ClientService.Watch:input_type -> kodo.v1.WatchRequest
-	6,  // 23: kodo.v1.ClientService.CreateTask:input_type -> kodo.v1.CreateTaskRequest
-	8,  // 24: kodo.v1.ClientService.MarkTaskDone:input_type -> kodo.v1.MarkTaskDoneRequest
-	10, // 25: kodo.v1.ClientService.StartSession:input_type -> kodo.v1.StartSessionRequest
-	12, // 26: kodo.v1.ClientService.ResumeSession:input_type -> kodo.v1.ResumeSessionRequest
-	14, // 27: kodo.v1.ClientService.StopSession:input_type -> kodo.v1.StopSessionRequest
-	16, // 28: kodo.v1.ClientService.ListNotifications:input_type -> kodo.v1.ListNotificationsRequest
-	18, // 29: kodo.v1.ClientService.Attach:input_type -> kodo.v1.AttachRequest
-	2,  // 30: kodo.v1.ClientService.Watch:output_type -> kodo.v1.WatchResponse
-	7,  // 31: kodo.v1.ClientService.CreateTask:output_type -> kodo.v1.CreateTaskResponse
-	9,  // 32: kodo.v1.ClientService.MarkTaskDone:output_type -> kodo.v1.MarkTaskDoneResponse
-	11, // 33: kodo.v1.ClientService.StartSession:output_type -> kodo.v1.StartSessionResponse
-	13, // 34: kodo.v1.ClientService.ResumeSession:output_type -> kodo.v1.ResumeSessionResponse
-	15, // 35: kodo.v1.ClientService.StopSession:output_type -> kodo.v1.StopSessionResponse
-	17, // 36: kodo.v1.ClientService.ListNotifications:output_type -> kodo.v1.ListNotificationsResponse
-	20, // 37: kodo.v1.ClientService.Attach:output_type -> kodo.v1.AttachResponse
-	30, // [30:38] is the sub-list for method output_type
-	22, // [22:30] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	24, // 1: kodo.v1.WatchResponse.host_updated:type_name -> kodo.v1.Host
+	4,  // 2: kodo.v1.WatchResponse.host_removed:type_name -> kodo.v1.HostRemoved
+	25, // 3: kodo.v1.WatchResponse.project_updated:type_name -> kodo.v1.Project
+	5,  // 4: kodo.v1.WatchResponse.project_removed:type_name -> kodo.v1.ProjectRemoved
+	26, // 5: kodo.v1.WatchResponse.task_updated:type_name -> kodo.v1.Task
+	27, // 6: kodo.v1.WatchResponse.session_updated:type_name -> kodo.v1.Session
+	6,  // 7: kodo.v1.WatchResponse.notification_updated:type_name -> kodo.v1.Notification
+	24, // 8: kodo.v1.Snapshot.hosts:type_name -> kodo.v1.Host
+	25, // 9: kodo.v1.Snapshot.projects:type_name -> kodo.v1.Project
+	26, // 10: kodo.v1.Snapshot.tasks:type_name -> kodo.v1.Task
+	27, // 11: kodo.v1.Snapshot.sessions:type_name -> kodo.v1.Session
+	0,  // 12: kodo.v1.Notification.kind:type_name -> kodo.v1.NotificationKind
+	28, // 13: kodo.v1.Notification.created_at:type_name -> google.protobuf.Timestamp
+	28, // 14: kodo.v1.Notification.read_at:type_name -> google.protobuf.Timestamp
+	26, // 15: kodo.v1.CreateTaskResponse.task:type_name -> kodo.v1.Task
+	27, // 16: kodo.v1.CreateTaskResponse.session:type_name -> kodo.v1.Session
+	26, // 17: kodo.v1.MarkTaskDoneResponse.task:type_name -> kodo.v1.Task
+	27, // 18: kodo.v1.StartSessionResponse.session:type_name -> kodo.v1.Session
+	27, // 19: kodo.v1.ResumeSessionResponse.session:type_name -> kodo.v1.Session
+	6,  // 20: kodo.v1.ListNotificationsResponse.notifications:type_name -> kodo.v1.Notification
+	22, // 21: kodo.v1.AttachRequest.start:type_name -> kodo.v1.AttachStart
+	29, // 22: kodo.v1.AttachRequest.resize:type_name -> kodo.v1.TerminalSize
+	29, // 23: kodo.v1.AttachStart.size:type_name -> kodo.v1.TerminalSize
+	30, // 24: kodo.v1.AttachResponse.closed:type_name -> kodo.v1.TerminalClosed
+	1,  // 25: kodo.v1.ClientService.Watch:input_type -> kodo.v1.WatchRequest
+	7,  // 26: kodo.v1.ClientService.CreateTask:input_type -> kodo.v1.CreateTaskRequest
+	9,  // 27: kodo.v1.ClientService.MarkTaskDone:input_type -> kodo.v1.MarkTaskDoneRequest
+	11, // 28: kodo.v1.ClientService.StartSession:input_type -> kodo.v1.StartSessionRequest
+	13, // 29: kodo.v1.ClientService.ResumeSession:input_type -> kodo.v1.ResumeSessionRequest
+	15, // 30: kodo.v1.ClientService.StopSession:input_type -> kodo.v1.StopSessionRequest
+	17, // 31: kodo.v1.ClientService.ListNotifications:input_type -> kodo.v1.ListNotificationsRequest
+	19, // 32: kodo.v1.ClientService.MarkNotificationsRead:input_type -> kodo.v1.MarkNotificationsReadRequest
+	21, // 33: kodo.v1.ClientService.Attach:input_type -> kodo.v1.AttachRequest
+	2,  // 34: kodo.v1.ClientService.Watch:output_type -> kodo.v1.WatchResponse
+	8,  // 35: kodo.v1.ClientService.CreateTask:output_type -> kodo.v1.CreateTaskResponse
+	10, // 36: kodo.v1.ClientService.MarkTaskDone:output_type -> kodo.v1.MarkTaskDoneResponse
+	12, // 37: kodo.v1.ClientService.StartSession:output_type -> kodo.v1.StartSessionResponse
+	14, // 38: kodo.v1.ClientService.ResumeSession:output_type -> kodo.v1.ResumeSessionResponse
+	16, // 39: kodo.v1.ClientService.StopSession:output_type -> kodo.v1.StopSessionResponse
+	18, // 40: kodo.v1.ClientService.ListNotifications:output_type -> kodo.v1.ListNotificationsResponse
+	20, // 41: kodo.v1.ClientService.MarkNotificationsRead:output_type -> kodo.v1.MarkNotificationsReadResponse
+	23, // 42: kodo.v1.ClientService.Attach:output_type -> kodo.v1.AttachResponse
+	34, // [34:43] is the sub-list for method output_type
+	25, // [25:34] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_kodo_v1_client_proto_init() }
@@ -1488,18 +1670,19 @@ func file_kodo_v1_client_proto_init() {
 	file_kodo_v1_client_proto_msgTypes[1].OneofWrappers = []any{
 		(*WatchResponse_Snapshot)(nil),
 		(*WatchResponse_HostUpdated)(nil),
+		(*WatchResponse_HostRemoved)(nil),
 		(*WatchResponse_ProjectUpdated)(nil),
 		(*WatchResponse_ProjectRemoved)(nil),
 		(*WatchResponse_TaskUpdated)(nil),
 		(*WatchResponse_SessionUpdated)(nil),
-		(*WatchResponse_Notification)(nil),
+		(*WatchResponse_NotificationUpdated)(nil),
 	}
-	file_kodo_v1_client_proto_msgTypes[17].OneofWrappers = []any{
+	file_kodo_v1_client_proto_msgTypes[20].OneofWrappers = []any{
 		(*AttachRequest_Start)(nil),
 		(*AttachRequest_Input)(nil),
 		(*AttachRequest_Resize)(nil),
 	}
-	file_kodo_v1_client_proto_msgTypes[19].OneofWrappers = []any{
+	file_kodo_v1_client_proto_msgTypes[22].OneofWrappers = []any{
 		(*AttachResponse_Output)(nil),
 		(*AttachResponse_Closed)(nil),
 	}
@@ -1509,7 +1692,7 @@ func file_kodo_v1_client_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_kodo_v1_client_proto_rawDesc), len(file_kodo_v1_client_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   20,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

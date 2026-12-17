@@ -19,7 +19,8 @@ message ConnectRequest {
 }
 
 message Hello {
-  string agent_version = 1;
+  uint32 protocol_version = 1;
+  string agent_version = 2;
 }
 
 message FullState {
@@ -42,6 +43,7 @@ message CommandResult {
 message CommandSucceeded {
   oneof payload {
     WorktreeCreated worktree_created = 1;
+    Session session = 2;
   }
 }
 
@@ -74,22 +76,20 @@ message CreateWorktree {
 
 message RemoveWorktree {
   string project_id = 1;
-  string worktree_path = 2;
+  string task_id = 2;
 }
 
 message StartAgentSession {
   string session_id = 1;
   string task_id = 2;
   string project_id = 3;
-  string worktree_path = 4;
-  string prompt = 5;
+  string prompt = 4;
 }
 
 message ResumeAgentSession {
   string session_id = 1;
   string task_id = 2;
   string project_id = 3;
-  string worktree_path = 4;
 }
 
 message StopAgentSession {

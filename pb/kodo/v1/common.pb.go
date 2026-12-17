@@ -175,6 +175,55 @@ func (SessionActivity) EnumDescriptor() ([]byte, []int) {
 	return file_kodo_v1_common_proto_rawDescGZIP(), []int{2}
 }
 
+type TerminalCloseReason int32
+
+const (
+	TerminalCloseReason_TERMINAL_CLOSE_REASON_UNSPECIFIED       TerminalCloseReason = 0
+	TerminalCloseReason_TERMINAL_CLOSE_REASON_SESSION_EXITED    TerminalCloseReason = 1
+	TerminalCloseReason_TERMINAL_CLOSE_REASON_AGENT_UNAVAILABLE TerminalCloseReason = 2
+)
+
+// Enum value maps for TerminalCloseReason.
+var (
+	TerminalCloseReason_name = map[int32]string{
+		0: "TERMINAL_CLOSE_REASON_UNSPECIFIED",
+		1: "TERMINAL_CLOSE_REASON_SESSION_EXITED",
+		2: "TERMINAL_CLOSE_REASON_AGENT_UNAVAILABLE",
+	}
+	TerminalCloseReason_value = map[string]int32{
+		"TERMINAL_CLOSE_REASON_UNSPECIFIED":       0,
+		"TERMINAL_CLOSE_REASON_SESSION_EXITED":    1,
+		"TERMINAL_CLOSE_REASON_AGENT_UNAVAILABLE": 2,
+	}
+)
+
+func (x TerminalCloseReason) Enum() *TerminalCloseReason {
+	p := new(TerminalCloseReason)
+	*p = x
+	return p
+}
+
+func (x TerminalCloseReason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TerminalCloseReason) Descriptor() protoreflect.EnumDescriptor {
+	return file_kodo_v1_common_proto_enumTypes[3].Descriptor()
+}
+
+func (TerminalCloseReason) Type() protoreflect.EnumType {
+	return &file_kodo_v1_common_proto_enumTypes[3]
+}
+
+func (x TerminalCloseReason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TerminalCloseReason.Descriptor instead.
+func (TerminalCloseReason) EnumDescriptor() ([]byte, []int) {
+	return file_kodo_v1_common_proto_rawDescGZIP(), []int{3}
+}
+
 type Host struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -452,14 +501,20 @@ func (x *Task) GetCreatedAt() *timestamppb.Timestamp {
 }
 
 type Session struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	TaskId        string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
-	State         SessionState           `protobuf:"varint,3,opt,name=state,proto3,enum=kodo.v1.SessionState" json:"state,omitempty"`
-	Activity      SessionActivity        `protobuf:"varint,4,opt,name=activity,proto3,enum=kodo.v1.SessionActivity" json:"activity,omitempty"`
-	ExitCode      *int32                 `protobuf:"varint,5,opt,name=exit_code,json=exitCode,proto3,oneof" json:"exit_code,omitempty"`
-	StartedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Id       string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TaskId   string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	Run      uint32                 `protobuf:"varint,3,opt,name=run,proto3" json:"run,omitempty"`
+	Revision uint64                 `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	State    SessionState           `protobuf:"varint,5,opt,name=state,proto3,enum=kodo.v1.SessionState" json:"state,omitempty"`
+	Activity SessionActivity        `protobuf:"varint,6,opt,name=activity,proto3,enum=kodo.v1.SessionActivity" json:"activity,omitempty"`
+	// Types that are valid to be assigned to Termination:
+	//
+	//	*Session_ExitCode
+	//	*Session_ExitSignal
+	Termination   isSession_Termination  `protobuf_oneof:"termination"`
+	StartedAt     *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -508,6 +563,20 @@ func (x *Session) GetTaskId() string {
 	return ""
 }
 
+func (x *Session) GetRun() uint32 {
+	if x != nil {
+		return x.Run
+	}
+	return 0
+}
+
+func (x *Session) GetRevision() uint64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
 func (x *Session) GetState() SessionState {
 	if x != nil {
 		return x.State
@@ -522,11 +591,29 @@ func (x *Session) GetActivity() SessionActivity {
 	return SessionActivity_SESSION_ACTIVITY_UNSPECIFIED
 }
 
+func (x *Session) GetTermination() isSession_Termination {
+	if x != nil {
+		return x.Termination
+	}
+	return nil
+}
+
 func (x *Session) GetExitCode() int32 {
-	if x != nil && x.ExitCode != nil {
-		return *x.ExitCode
+	if x != nil {
+		if x, ok := x.Termination.(*Session_ExitCode); ok {
+			return x.ExitCode
+		}
 	}
 	return 0
+}
+
+func (x *Session) GetExitSignal() string {
+	if x != nil {
+		if x, ok := x.Termination.(*Session_ExitSignal); ok {
+			return x.ExitSignal
+		}
+	}
+	return ""
 }
 
 func (x *Session) GetStartedAt() *timestamppb.Timestamp {
@@ -542,6 +629,22 @@ func (x *Session) GetUpdatedAt() *timestamppb.Timestamp {
 	}
 	return nil
 }
+
+type isSession_Termination interface {
+	isSession_Termination()
+}
+
+type Session_ExitCode struct {
+	ExitCode int32 `protobuf:"varint,7,opt,name=exit_code,json=exitCode,proto3,oneof"`
+}
+
+type Session_ExitSignal struct {
+	ExitSignal string `protobuf:"bytes,8,opt,name=exit_signal,json=exitSignal,proto3,oneof"`
+}
+
+func (*Session_ExitCode) isSession_Termination() {}
+
+func (*Session_ExitSignal) isSession_Termination() {}
 
 type TerminalSize struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -597,7 +700,7 @@ func (x *TerminalSize) GetRows() uint32 {
 
 type TerminalClosed struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Reason        string                 `protobuf:"bytes,1,opt,name=reason,proto3" json:"reason,omitempty"`
+	Reason        TerminalCloseReason    `protobuf:"varint,1,opt,name=reason,proto3,enum=kodo.v1.TerminalCloseReason" json:"reason,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -632,11 +735,11 @@ func (*TerminalClosed) Descriptor() ([]byte, []int) {
 	return file_kodo_v1_common_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *TerminalClosed) GetReason() string {
+func (x *TerminalClosed) GetReason() TerminalCloseReason {
 	if x != nil {
 		return x.Reason
 	}
-	return ""
+	return TerminalCloseReason_TERMINAL_CLOSE_REASON_UNSPECIFIED
 }
 
 var File_kodo_v1_common_proto protoreflect.FileDescriptor
@@ -670,24 +773,28 @@ const file_kodo_v1_common_proto_rawDesc = "" +
 	"\rworktree_path\x18\a \x01(\tR\fworktreePath\x12+\n" +
 	"\x06status\x18\b \x01(\x0e2\x13.kodo.v1.TaskStatusR\x06status\x129\n" +
 	"\n" +
-	"created_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\xbb\x02\n" +
+	"created_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\x8a\x03\n" +
 	"\aSession\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
-	"\atask_id\x18\x02 \x01(\tR\x06taskId\x12+\n" +
-	"\x05state\x18\x03 \x01(\x0e2\x15.kodo.v1.SessionStateR\x05state\x124\n" +
-	"\bactivity\x18\x04 \x01(\x0e2\x18.kodo.v1.SessionActivityR\bactivity\x12 \n" +
-	"\texit_code\x18\x05 \x01(\x05H\x00R\bexitCode\x88\x01\x01\x129\n" +
+	"\atask_id\x18\x02 \x01(\tR\x06taskId\x12\x10\n" +
+	"\x03run\x18\x03 \x01(\rR\x03run\x12\x1a\n" +
+	"\brevision\x18\x04 \x01(\x04R\brevision\x12+\n" +
+	"\x05state\x18\x05 \x01(\x0e2\x15.kodo.v1.SessionStateR\x05state\x124\n" +
+	"\bactivity\x18\x06 \x01(\x0e2\x18.kodo.v1.SessionActivityR\bactivity\x12\x1d\n" +
+	"\texit_code\x18\a \x01(\x05H\x00R\bexitCode\x12!\n" +
+	"\vexit_signal\x18\b \x01(\tH\x00R\n" +
+	"exitSignal\x129\n" +
 	"\n" +
-	"started_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x129\n" +
+	"started_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAtB\f\n" +
-	"\n" +
-	"_exit_code\"6\n" +
+	"updated_at\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAtB\r\n" +
+	"\vtermination\"6\n" +
 	"\fTerminalSize\x12\x12\n" +
 	"\x04cols\x18\x01 \x01(\rR\x04cols\x12\x12\n" +
-	"\x04rows\x18\x02 \x01(\rR\x04rows\"(\n" +
-	"\x0eTerminalClosed\x12\x16\n" +
-	"\x06reason\x18\x01 \x01(\tR\x06reason*\\\n" +
+	"\x04rows\x18\x02 \x01(\rR\x04rows\"F\n" +
+	"\x0eTerminalClosed\x124\n" +
+	"\x06reason\x18\x01 \x01(\x0e2\x1c.kodo.v1.TerminalCloseReasonR\x06reason*\\\n" +
 	"\n" +
 	"TaskStatus\x12\x1b\n" +
 	"\x17TASK_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
@@ -702,7 +809,11 @@ const file_kodo_v1_common_proto_rawDesc = "" +
 	"\x18SESSION_ACTIVITY_WORKING\x10\x01\x12\"\n" +
 	"\x1eSESSION_ACTIVITY_WAITING_INPUT\x10\x02\x12\x19\n" +
 	"\x15SESSION_ACTIVITY_IDLE\x10\x03\x12\x1b\n" +
-	"\x17SESSION_ACTIVITY_FAILED\x10\x04B\x86\x01\n" +
+	"\x17SESSION_ACTIVITY_FAILED\x10\x04*\x93\x01\n" +
+	"\x13TerminalCloseReason\x12%\n" +
+	"!TERMINAL_CLOSE_REASON_UNSPECIFIED\x10\x00\x12(\n" +
+	"$TERMINAL_CLOSE_REASON_SESSION_EXITED\x10\x01\x12+\n" +
+	"'TERMINAL_CLOSE_REASON_AGENT_UNAVAILABLE\x10\x02B\x86\x01\n" +
 	"\vcom.kodo.v1B\vCommonProtoP\x01Z-github.com/pavelpuchok/kodo/pb/kodo/v1;kodov1\xa2\x02\x03KXX\xaa\x02\aKodo.V1\xca\x02\aKodo\\V1\xe2\x02\x13Kodo\\V1\\GPBMetadata\xea\x02\bKodo::V1b\x06proto3"
 
 var (
@@ -717,33 +828,35 @@ func file_kodo_v1_common_proto_rawDescGZIP() []byte {
 	return file_kodo_v1_common_proto_rawDescData
 }
 
-var file_kodo_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_kodo_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
 var file_kodo_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_kodo_v1_common_proto_goTypes = []any{
 	(TaskStatus)(0),               // 0: kodo.v1.TaskStatus
 	(SessionState)(0),             // 1: kodo.v1.SessionState
 	(SessionActivity)(0),          // 2: kodo.v1.SessionActivity
-	(*Host)(nil),                  // 3: kodo.v1.Host
-	(*Project)(nil),               // 4: kodo.v1.Project
-	(*Task)(nil),                  // 5: kodo.v1.Task
-	(*Session)(nil),               // 6: kodo.v1.Session
-	(*TerminalSize)(nil),          // 7: kodo.v1.TerminalSize
-	(*TerminalClosed)(nil),        // 8: kodo.v1.TerminalClosed
-	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
+	(TerminalCloseReason)(0),      // 3: kodo.v1.TerminalCloseReason
+	(*Host)(nil),                  // 4: kodo.v1.Host
+	(*Project)(nil),               // 5: kodo.v1.Project
+	(*Task)(nil),                  // 6: kodo.v1.Task
+	(*Session)(nil),               // 7: kodo.v1.Session
+	(*TerminalSize)(nil),          // 8: kodo.v1.TerminalSize
+	(*TerminalClosed)(nil),        // 9: kodo.v1.TerminalClosed
+	(*timestamppb.Timestamp)(nil), // 10: google.protobuf.Timestamp
 }
 var file_kodo_v1_common_proto_depIdxs = []int32{
-	9, // 0: kodo.v1.Host.last_seen:type_name -> google.protobuf.Timestamp
-	0, // 1: kodo.v1.Task.status:type_name -> kodo.v1.TaskStatus
-	9, // 2: kodo.v1.Task.created_at:type_name -> google.protobuf.Timestamp
-	1, // 3: kodo.v1.Session.state:type_name -> kodo.v1.SessionState
-	2, // 4: kodo.v1.Session.activity:type_name -> kodo.v1.SessionActivity
-	9, // 5: kodo.v1.Session.started_at:type_name -> google.protobuf.Timestamp
-	9, // 6: kodo.v1.Session.updated_at:type_name -> google.protobuf.Timestamp
-	7, // [7:7] is the sub-list for method output_type
-	7, // [7:7] is the sub-list for method input_type
-	7, // [7:7] is the sub-list for extension type_name
-	7, // [7:7] is the sub-list for extension extendee
-	0, // [0:7] is the sub-list for field type_name
+	10, // 0: kodo.v1.Host.last_seen:type_name -> google.protobuf.Timestamp
+	0,  // 1: kodo.v1.Task.status:type_name -> kodo.v1.TaskStatus
+	10, // 2: kodo.v1.Task.created_at:type_name -> google.protobuf.Timestamp
+	1,  // 3: kodo.v1.Session.state:type_name -> kodo.v1.SessionState
+	2,  // 4: kodo.v1.Session.activity:type_name -> kodo.v1.SessionActivity
+	10, // 5: kodo.v1.Session.started_at:type_name -> google.protobuf.Timestamp
+	10, // 6: kodo.v1.Session.updated_at:type_name -> google.protobuf.Timestamp
+	3,  // 7: kodo.v1.TerminalClosed.reason:type_name -> kodo.v1.TerminalCloseReason
+	8,  // [8:8] is the sub-list for method output_type
+	8,  // [8:8] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_kodo_v1_common_proto_init() }
@@ -751,13 +864,16 @@ func file_kodo_v1_common_proto_init() {
 	if File_kodo_v1_common_proto != nil {
 		return
 	}
-	file_kodo_v1_common_proto_msgTypes[3].OneofWrappers = []any{}
+	file_kodo_v1_common_proto_msgTypes[3].OneofWrappers = []any{
+		(*Session_ExitCode)(nil),
+		(*Session_ExitSignal)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_kodo_v1_common_proto_rawDesc), len(file_kodo_v1_common_proto_rawDesc)),
-			NumEnums:      3,
+			NumEnums:      4,
 			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,

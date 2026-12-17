@@ -194,6 +194,44 @@
         }
       }
     },
+    "mermaid-cli@latest": {
+      "last_modified": "2026-12-15T06:00:05Z",
+      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#mermaid-cli",
+      "source": "devbox-search",
+      "version": "12.0.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/z2jdhfipxgyhvajwmcmk50aj1485xjba-mermaid-cli-12.0.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/z2jdhfipxgyhvajwmcmk50aj1485xjba-mermaid-cli-12.0.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/bfgfyxzkv5m6533fajd3pdism7bksra8-mermaid-cli-12.0.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/bfgfyxzkv5m6533fajd3pdism7bksra8-mermaid-cli-12.0.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/xjihc3yrd80c57yx5wkbv04fsnqp1jlz-mermaid-cli-12.0.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/xjihc3yrd80c57yx5wkbv04fsnqp1jlz-mermaid-cli-12.0.0"
+        }
+      }
+    },
     "protoc-gen-go-grpc@latest": {
       "last_modified": "2026-12-15T06:00:05Z",
       "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#protoc-gen-go-grpc",

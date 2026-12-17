@@ -57,11 +57,16 @@ enum SessionActivity {
 message Session {
   string id = 1;
   string task_id = 2;
-  SessionState state = 3;
-  SessionActivity activity = 4;
-  optional int32 exit_code = 5;
-  google.protobuf.Timestamp started_at = 6;
-  google.protobuf.Timestamp updated_at = 7;
+  uint32 run = 3;
+  uint64 revision = 4;
+  SessionState state = 5;
+  SessionActivity activity = 6;
+  oneof termination {
+    int32 exit_code = 7;
+    string exit_signal = 8;
+  }
+  google.protobuf.Timestamp started_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
 }
 
 message TerminalSize {
@@ -69,6 +74,12 @@ message TerminalSize {
   uint32 rows = 2;
 }
 
+enum TerminalCloseReason {
+  TERMINAL_CLOSE_REASON_UNSPECIFIED = 0;
+  TERMINAL_CLOSE_REASON_SESSION_EXITED = 1;
+  TERMINAL_CLOSE_REASON_AGENT_UNAVAILABLE = 2;
+}
+
 message TerminalClosed {
-  string reason = 1;
+  TerminalCloseReason reason = 1;
 }

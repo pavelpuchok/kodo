@@ -136,10 +136,11 @@ func (*ConnectRequest_SessionUpdate) isConnectRequest_Message() {}
 func (*ConnectRequest_CommandResult) isConnectRequest_Message() {}
 
 type Hello struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	AgentVersion  string                 `protobuf:"bytes,1,opt,name=agent_version,json=agentVersion,proto3" json:"agent_version,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ProtocolVersion uint32                 `protobuf:"varint,1,opt,name=protocol_version,json=protocolVersion,proto3" json:"protocol_version,omitempty"`
+	AgentVersion    string                 `protobuf:"bytes,2,opt,name=agent_version,json=agentVersion,proto3" json:"agent_version,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *Hello) Reset() {
@@ -170,6 +171,13 @@ func (x *Hello) ProtoReflect() protoreflect.Message {
 // Deprecated: Use Hello.ProtoReflect.Descriptor instead.
 func (*Hello) Descriptor() ([]byte, []int) {
 	return file_kodo_v1_agent_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Hello) GetProtocolVersion() uint32 {
+	if x != nil {
+		return x.ProtocolVersion
+	}
+	return 0
 }
 
 func (x *Hello) GetAgentVersion() string {
@@ -370,6 +378,7 @@ type CommandSucceeded struct {
 	// Types that are valid to be assigned to Payload:
 	//
 	//	*CommandSucceeded_WorktreeCreated
+	//	*CommandSucceeded_Session
 	Payload       isCommandSucceeded_Payload `protobuf_oneof:"payload"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -421,6 +430,15 @@ func (x *CommandSucceeded) GetWorktreeCreated() *WorktreeCreated {
 	return nil
 }
 
+func (x *CommandSucceeded) GetSession() *Session {
+	if x != nil {
+		if x, ok := x.Payload.(*CommandSucceeded_Session); ok {
+			return x.Session
+		}
+	}
+	return nil
+}
+
 type isCommandSucceeded_Payload interface {
 	isCommandSucceeded_Payload()
 }
@@ -429,7 +447,13 @@ type CommandSucceeded_WorktreeCreated struct {
 	WorktreeCreated *WorktreeCreated `protobuf:"bytes,1,opt,name=worktree_created,json=worktreeCreated,proto3,oneof"`
 }
 
+type CommandSucceeded_Session struct {
+	Session *Session `protobuf:"bytes,2,opt,name=session,proto3,oneof"`
+}
+
 func (*CommandSucceeded_WorktreeCreated) isCommandSucceeded_Payload() {}
+
+func (*CommandSucceeded_Session) isCommandSucceeded_Payload() {}
 
 type WorktreeCreated struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -744,7 +768,7 @@ func (x *CreateWorktree) GetTaskTitle() string {
 type RemoveWorktree struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProjectId     string                 `protobuf:"bytes,1,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
-	WorktreePath  string                 `protobuf:"bytes,2,opt,name=worktree_path,json=worktreePath,proto3" json:"worktree_path,omitempty"`
+	TaskId        string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -786,9 +810,9 @@ func (x *RemoveWorktree) GetProjectId() string {
 	return ""
 }
 
-func (x *RemoveWorktree) GetWorktreePath() string {
+func (x *RemoveWorktree) GetTaskId() string {
 	if x != nil {
-		return x.WorktreePath
+		return x.TaskId
 	}
 	return ""
 }
@@ -798,8 +822,7 @@ type StartAgentSession struct {
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
 	TaskId        string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
 	ProjectId     string                 `protobuf:"bytes,3,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
-	WorktreePath  string                 `protobuf:"bytes,4,opt,name=worktree_path,json=worktreePath,proto3" json:"worktree_path,omitempty"`
-	Prompt        string                 `protobuf:"bytes,5,opt,name=prompt,proto3" json:"prompt,omitempty"`
+	Prompt        string                 `protobuf:"bytes,4,opt,name=prompt,proto3" json:"prompt,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -855,13 +878,6 @@ func (x *StartAgentSession) GetProjectId() string {
 	return ""
 }
 
-func (x *StartAgentSession) GetWorktreePath() string {
-	if x != nil {
-		return x.WorktreePath
-	}
-	return ""
-}
-
 func (x *StartAgentSession) GetPrompt() string {
 	if x != nil {
 		return x.Prompt
@@ -874,7 +890,6 @@ type ResumeAgentSession struct {
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
 	TaskId        string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
 	ProjectId     string                 `protobuf:"bytes,3,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
-	WorktreePath  string                 `protobuf:"bytes,4,opt,name=worktree_path,json=worktreePath,proto3" json:"worktree_path,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -926,13 +941,6 @@ func (x *ResumeAgentSession) GetTaskId() string {
 func (x *ResumeAgentSession) GetProjectId() string {
 	if x != nil {
 		return x.ProjectId
-	}
-	return ""
-}
-
-func (x *ResumeAgentSession) GetWorktreePath() string {
-	if x != nil {
-		return x.WorktreePath
 	}
 	return ""
 }
@@ -1276,9 +1284,10 @@ const file_kodo_v1_agent_proto_rawDesc = "" +
 	"full_state\x18\x02 \x01(\v2\x12.kodo.v1.FullStateH\x00R\tfullState\x12?\n" +
 	"\x0esession_update\x18\x03 \x01(\v2\x16.kodo.v1.SessionUpdateH\x00R\rsessionUpdate\x12?\n" +
 	"\x0ecommand_result\x18\x04 \x01(\v2\x16.kodo.v1.CommandResultH\x00R\rcommandResultB\t\n" +
-	"\amessage\",\n" +
-	"\x05Hello\x12#\n" +
-	"\ragent_version\x18\x01 \x01(\tR\fagentVersion\"g\n" +
+	"\amessage\"W\n" +
+	"\x05Hello\x12)\n" +
+	"\x10protocol_version\x18\x01 \x01(\rR\x0fprotocolVersion\x12#\n" +
+	"\ragent_version\x18\x02 \x01(\tR\fagentVersion\"g\n" +
 	"\tFullState\x12,\n" +
 	"\bprojects\x18\x01 \x03(\v2\x10.kodo.v1.ProjectR\bprojects\x12,\n" +
 	"\bsessions\x18\x02 \x03(\v2\x10.kodo.v1.SessionR\bsessions\";\n" +
@@ -1289,9 +1298,10 @@ const file_kodo_v1_agent_proto_rawDesc = "" +
 	"request_id\x18\x01 \x01(\tR\trequestId\x129\n" +
 	"\tsucceeded\x18\x02 \x01(\v2\x19.kodo.v1.CommandSucceededH\x00R\tsucceeded\x120\n" +
 	"\x06failed\x18\x03 \x01(\v2\x16.kodo.v1.CommandFailedH\x00R\x06failedB\t\n" +
-	"\aoutcome\"d\n" +
+	"\aoutcome\"\x92\x01\n" +
 	"\x10CommandSucceeded\x12E\n" +
-	"\x10worktree_created\x18\x01 \x01(\v2\x18.kodo.v1.WorktreeCreatedH\x00R\x0fworktreeCreatedB\t\n" +
+	"\x10worktree_created\x18\x01 \x01(\v2\x18.kodo.v1.WorktreeCreatedH\x00R\x0fworktreeCreated\x12,\n" +
+	"\asession\x18\x02 \x01(\v2\x10.kodo.v1.SessionH\x00R\asessionB\t\n" +
 	"\apayload\"N\n" +
 	"\x0fWorktreeCreated\x12\x16\n" +
 	"\x06branch\x18\x01 \x01(\tR\x06branch\x12#\n" +
@@ -1313,26 +1323,24 @@ const file_kodo_v1_agent_proto_rawDesc = "" +
 	"project_id\x18\x01 \x01(\tR\tprojectId\x12\x17\n" +
 	"\atask_id\x18\x02 \x01(\tR\x06taskId\x12\x1d\n" +
 	"\n" +
-	"task_title\x18\x03 \x01(\tR\ttaskTitle\"T\n" +
+	"task_title\x18\x03 \x01(\tR\ttaskTitle\"H\n" +
 	"\x0eRemoveWorktree\x12\x1d\n" +
 	"\n" +
-	"project_id\x18\x01 \x01(\tR\tprojectId\x12#\n" +
-	"\rworktree_path\x18\x02 \x01(\tR\fworktreePath\"\xa7\x01\n" +
+	"project_id\x18\x01 \x01(\tR\tprojectId\x12\x17\n" +
+	"\atask_id\x18\x02 \x01(\tR\x06taskId\"\x82\x01\n" +
 	"\x11StartAgentSession\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
 	"\atask_id\x18\x02 \x01(\tR\x06taskId\x12\x1d\n" +
 	"\n" +
-	"project_id\x18\x03 \x01(\tR\tprojectId\x12#\n" +
-	"\rworktree_path\x18\x04 \x01(\tR\fworktreePath\x12\x16\n" +
-	"\x06prompt\x18\x05 \x01(\tR\x06prompt\"\x90\x01\n" +
+	"project_id\x18\x03 \x01(\tR\tprojectId\x12\x16\n" +
+	"\x06prompt\x18\x04 \x01(\tR\x06prompt\"k\n" +
 	"\x12ResumeAgentSession\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
 	"\atask_id\x18\x02 \x01(\tR\x06taskId\x12\x1d\n" +
 	"\n" +
-	"project_id\x18\x03 \x01(\tR\tprojectId\x12#\n" +
-	"\rworktree_path\x18\x04 \x01(\tR\fworktreePath\"1\n" +
+	"project_id\x18\x03 \x01(\tR\tprojectId\"1\n" +
 	"\x10StopAgentSession\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\"u\n" +
@@ -1406,25 +1414,26 @@ var file_kodo_v1_agent_proto_depIdxs = []int32{
 	5,  // 7: kodo.v1.CommandResult.succeeded:type_name -> kodo.v1.CommandSucceeded
 	7,  // 8: kodo.v1.CommandResult.failed:type_name -> kodo.v1.CommandFailed
 	6,  // 9: kodo.v1.CommandSucceeded.worktree_created:type_name -> kodo.v1.WorktreeCreated
-	9,  // 10: kodo.v1.ConnectResponse.create_worktree:type_name -> kodo.v1.CreateWorktree
-	10, // 11: kodo.v1.ConnectResponse.remove_worktree:type_name -> kodo.v1.RemoveWorktree
-	11, // 12: kodo.v1.ConnectResponse.start_session:type_name -> kodo.v1.StartAgentSession
-	12, // 13: kodo.v1.ConnectResponse.resume_session:type_name -> kodo.v1.ResumeAgentSession
-	13, // 14: kodo.v1.ConnectResponse.stop_session:type_name -> kodo.v1.StopAgentSession
-	14, // 15: kodo.v1.ConnectResponse.open_terminal:type_name -> kodo.v1.OpenTerminal
-	20, // 16: kodo.v1.OpenTerminal.size:type_name -> kodo.v1.TerminalSize
-	16, // 17: kodo.v1.TerminalRequest.opened:type_name -> kodo.v1.TerminalOpened
-	21, // 18: kodo.v1.TerminalRequest.closed:type_name -> kodo.v1.TerminalClosed
-	20, // 19: kodo.v1.TerminalResponse.resize:type_name -> kodo.v1.TerminalSize
-	0,  // 20: kodo.v1.AgentService.Connect:input_type -> kodo.v1.ConnectRequest
-	15, // 21: kodo.v1.AgentService.Terminal:input_type -> kodo.v1.TerminalRequest
-	8,  // 22: kodo.v1.AgentService.Connect:output_type -> kodo.v1.ConnectResponse
-	17, // 23: kodo.v1.AgentService.Terminal:output_type -> kodo.v1.TerminalResponse
-	22, // [22:24] is the sub-list for method output_type
-	20, // [20:22] is the sub-list for method input_type
-	20, // [20:20] is the sub-list for extension type_name
-	20, // [20:20] is the sub-list for extension extendee
-	0,  // [0:20] is the sub-list for field type_name
+	19, // 10: kodo.v1.CommandSucceeded.session:type_name -> kodo.v1.Session
+	9,  // 11: kodo.v1.ConnectResponse.create_worktree:type_name -> kodo.v1.CreateWorktree
+	10, // 12: kodo.v1.ConnectResponse.remove_worktree:type_name -> kodo.v1.RemoveWorktree
+	11, // 13: kodo.v1.ConnectResponse.start_session:type_name -> kodo.v1.StartAgentSession
+	12, // 14: kodo.v1.ConnectResponse.resume_session:type_name -> kodo.v1.ResumeAgentSession
+	13, // 15: kodo.v1.ConnectResponse.stop_session:type_name -> kodo.v1.StopAgentSession
+	14, // 16: kodo.v1.ConnectResponse.open_terminal:type_name -> kodo.v1.OpenTerminal
+	20, // 17: kodo.v1.OpenTerminal.size:type_name -> kodo.v1.TerminalSize
+	16, // 18: kodo.v1.TerminalRequest.opened:type_name -> kodo.v1.TerminalOpened
+	21, // 19: kodo.v1.TerminalRequest.closed:type_name -> kodo.v1.TerminalClosed
+	20, // 20: kodo.v1.TerminalResponse.resize:type_name -> kodo.v1.TerminalSize
+	0,  // 21: kodo.v1.AgentService.Connect:input_type -> kodo.v1.ConnectRequest
+	15, // 22: kodo.v1.AgentService.Terminal:input_type -> kodo.v1.TerminalRequest
+	8,  // 23: kodo.v1.AgentService.Connect:output_type -> kodo.v1.ConnectResponse
+	17, // 24: kodo.v1.AgentService.Terminal:output_type -> kodo.v1.TerminalResponse
+	23, // [23:25] is the sub-list for method output_type
+	21, // [21:23] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_kodo_v1_agent_proto_init() }
@@ -1445,6 +1454,7 @@ func file_kodo_v1_agent_proto_init() {
 	}
 	file_kodo_v1_agent_proto_msgTypes[5].OneofWrappers = []any{
 		(*CommandSucceeded_WorktreeCreated)(nil),
+		(*CommandSucceeded_Session)(nil),
 	}
 	file_kodo_v1_agent_proto_msgTypes[8].OneofWrappers = []any{
 		(*ConnectResponse_CreateWorktree)(nil),
