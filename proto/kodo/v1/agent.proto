@@ -5,11 +5,11 @@ package kodo.v1;
 import "kodo/v1/common.proto";
 
 service AgentService {
-  rpc Connect(stream ConnectRequest) returns (stream ConnectResponse);
-  rpc Terminal(stream TerminalRequest) returns (stream TerminalResponse);
+  rpc Connect(stream AgentMessage) returns (stream DaemonMessage);
+  rpc Terminal(stream AgentTerminalFrame) returns (stream DaemonTerminalFrame);
 }
 
-message ConnectRequest {
+message AgentMessage {
   oneof message {
     Hello hello = 1;
     FullState full_state = 2;
@@ -56,7 +56,7 @@ message CommandFailed {
   string message = 1;
 }
 
-message ConnectResponse {
+message DaemonMessage {
   string request_id = 1;
   oneof command {
     CreateWorktree create_worktree = 2;
@@ -102,7 +102,7 @@ message OpenTerminal {
   TerminalSize size = 3;
 }
 
-message TerminalRequest {
+message AgentTerminalFrame {
   oneof frame {
     TerminalOpened opened = 1;
     bytes output = 2;
@@ -114,7 +114,7 @@ message TerminalOpened {
   string attach_id = 1;
 }
 
-message TerminalResponse {
+message DaemonTerminalFrame {
   oneof frame {
     bytes input = 1;
     TerminalSize resize = 2;

@@ -27,8 +27,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type AgentServiceClient interface {
-	Connect(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[ConnectRequest, ConnectResponse], error)
-	Terminal(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[TerminalRequest, TerminalResponse], error)
+	Connect(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AgentMessage, DaemonMessage], error)
+	Terminal(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AgentTerminalFrame, DaemonTerminalFrame], error)
 }
 
 type agentServiceClient struct {
@@ -39,38 +39,38 @@ func NewAgentServiceClient(cc grpc.ClientConnInterface) AgentServiceClient {
 	return &agentServiceClient{cc}
 }
 
-func (c *agentServiceClient) Connect(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[ConnectRequest, ConnectResponse], error) {
+func (c *agentServiceClient) Connect(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AgentMessage, DaemonMessage], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	stream, err := c.cc.NewStream(ctx, &AgentService_ServiceDesc.Streams[0], AgentService_Connect_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
-	x := &grpc.GenericClientStream[ConnectRequest, ConnectResponse]{ClientStream: stream}
+	x := &grpc.GenericClientStream[AgentMessage, DaemonMessage]{ClientStream: stream}
 	return x, nil
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type AgentService_ConnectClient = grpc.BidiStreamingClient[ConnectRequest, ConnectResponse]
+type AgentService_ConnectClient = grpc.BidiStreamingClient[AgentMessage, DaemonMessage]
 
-func (c *agentServiceClient) Terminal(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[TerminalRequest, TerminalResponse], error) {
+func (c *agentServiceClient) Terminal(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AgentTerminalFrame, DaemonTerminalFrame], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	stream, err := c.cc.NewStream(ctx, &AgentService_ServiceDesc.Streams[1], AgentService_Terminal_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
-	x := &grpc.GenericClientStream[TerminalRequest, TerminalResponse]{ClientStream: stream}
+	x := &grpc.GenericClientStream[AgentTerminalFrame, DaemonTerminalFrame]{ClientStream: stream}
 	return x, nil
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type AgentService_TerminalClient = grpc.BidiStreamingClient[TerminalRequest, TerminalResponse]
+type AgentService_TerminalClient = grpc.BidiStreamingClient[AgentTerminalFrame, DaemonTerminalFrame]
 
 // AgentServiceServer is the server API for AgentService service.
 // All implementations must embed UnimplementedAgentServiceServer
 // for forward compatibility.
 type AgentServiceServer interface {
-	Connect(grpc.BidiStreamingServer[ConnectRequest, ConnectResponse]) error
-	Terminal(grpc.BidiStreamingServer[TerminalRequest, TerminalResponse]) error
+	Connect(grpc.BidiStreamingServer[AgentMessage, DaemonMessage]) error
+	Terminal(grpc.BidiStreamingServer[AgentTerminalFrame, DaemonTerminalFrame]) error
 	mustEmbedUnimplementedAgentServiceServer()
 }
 
@@ -81,10 +81,10 @@ type AgentServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedAgentServiceServer struct{}
 
-func (UnimplementedAgentServiceServer) Connect(grpc.BidiStreamingServer[ConnectRequest, ConnectResponse]) error {
+func (UnimplementedAgentServiceServer) Connect(grpc.BidiStreamingServer[AgentMessage, DaemonMessage]) error {
 	return status.Error(codes.Unimplemented, "method Connect not implemented")
 }
-func (UnimplementedAgentServiceServer) Terminal(grpc.BidiStreamingServer[TerminalRequest, TerminalResponse]) error {
+func (UnimplementedAgentServiceServer) Terminal(grpc.BidiStreamingServer[AgentTerminalFrame, DaemonTerminalFrame]) error {
 	return status.Error(codes.Unimplemented, "method Terminal not implemented")
 }
 func (UnimplementedAgentServiceServer) mustEmbedUnimplementedAgentServiceServer() {}
@@ -109,18 +109,18 @@ func RegisterAgentServiceServer(s grpc.ServiceRegistrar, srv AgentServiceServer)
 }
 
 func _AgentService_Connect_Handler(srv interface{}, stream grpc.ServerStream) error {
-	return srv.(AgentServiceServer).Connect(&grpc.GenericServerStream[ConnectRequest, ConnectResponse]{ServerStream: stream})
+	return srv.(AgentServiceServer).Connect(&grpc.GenericServerStream[AgentMessage, DaemonMessage]{ServerStream: stream})
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type AgentService_ConnectServer = grpc.BidiStreamingServer[ConnectRequest, ConnectResponse]
+type AgentService_ConnectServer = grpc.BidiStreamingServer[AgentMessage, DaemonMessage]
 
 func _AgentService_Terminal_Handler(srv interface{}, stream grpc.ServerStream) error {
-	return srv.(AgentServiceServer).Terminal(&grpc.GenericServerStream[TerminalRequest, TerminalResponse]{ServerStream: stream})
+	return srv.(AgentServiceServer).Terminal(&grpc.GenericServerStream[AgentTerminalFrame, DaemonTerminalFrame]{ServerStream: stream})
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type AgentService_TerminalServer = grpc.BidiStreamingServer[TerminalRequest, TerminalResponse]
+type AgentService_TerminalServer = grpc.BidiStreamingServer[AgentTerminalFrame, DaemonTerminalFrame]
 
 // AgentService_ServiceDesc is the grpc.ServiceDesc for AgentService service.
 // It's only intended for direct use with grpc.RegisterService,

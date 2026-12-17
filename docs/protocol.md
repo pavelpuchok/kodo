@@ -55,7 +55,7 @@ sequenceDiagram
     D->>A: commands still waiting for a result (same request_id)
     loop while connected
         A->>D: SessionUpdate{session}
-        D->>A: ConnectResponse{request_id, command}
+        D->>A: DaemonMessage{request_id, command}
         A->>D: CommandResult{request_id, outcome}
     end
 ```
@@ -80,7 +80,7 @@ sequenceDiagram
 
 ### Commands
 
-`kodod` sends a command as `ConnectResponse{request_id, command}`; the agent answers
+`kodod` sends a command as `DaemonMessage{request_id, command}`; the agent answers
 with exactly one `CommandResult` carrying the same `request_id`.
 
 | Command | Idempotency key | Effect | Success payload |
@@ -175,7 +175,9 @@ sequenceDiagram
     D-->>C: Watch: session_updated
 ```
 
-A task is stored only after its worktree exists. If starting the first session
+`CreateTask` returns only after the worktree is created, the project's setup
+script has finished and the session has started, so a slow setup script makes the
+RPC slow. A task is stored only after its worktree exists. If starting the first session
 fails, the task stays and the RPC returns the error; the client can retry with
 `StartSession`.
 
